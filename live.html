@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>경기 방식 및 실시간 현황 | 2026 월드컵</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { 'bg-color': '#050508', 'card-bg': '#0d0d14', 'inner-card-bg': '#141420', 'neon-red': '#ff2a5f', 'neon-green': '#00ff66', 'neon-blue': '#00e5ff', 'text-gray': '#a0a0ab' },
+                    fontFamily: { montserrat: ['Montserrat', 'sans-serif'], roboto: ['Roboto', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-bg-color text-white font-roboto overflow-x-hidden leading-relaxed pt-[100px]">
+
+    <nav class="navbar fixed top-0 left-0 w-full bg-card-bg/85 backdrop-blur-md border-b border-[#1f1f2e] z-[2000] flex justify-between items-center px-[30px] py-4">
+        <a href="index.html" class="font-montserrat text-2xl font-black tracking-wider text-white">WE ARE 26</a>
+        <button class="nav-toggle flex flex-col gap-1 bg-none border-none cursor-pointer md:hidden" id="navToggle">
+            <span class="w-6 h-[3px] bg-white"></span><span class="w-6 h-[3px] bg-white"></span><span class="w-6 h-[3px] bg-white"></span>
+        </button>
+        <ul class="nav-links hidden md:flex gap-6 list-none" id="navLinks">
+            <li><a href="guide.html" class="font-montserrat text-[0.95rem] font-bold uppercase py-1 text-text-gray hover:text-neon-blue">Home</a></li>
+            <li><a href="info.html" class="font-montserrat text-[0.95rem] font-bold uppercase py-1 text-text-gray hover:text-neon-blue">기본 정보</a></li>
+            <li><a href="rules.html" class="font-montserrat text-[0.95rem] font-bold uppercase py-1 text-text-gray hover:text-neon-blue">신설 규정</a></li>
+            <li><a href="history.html" class="font-montserrat text-[0.95rem] font-bold uppercase py-1 text-text-gray hover:text-neon-blue">월드컵 서사</a></li>
+            <li><a href="live.html" class="font-montserrat text-[0.95rem] font-bold uppercase py-1 text-[#b026ff]">경기 현황</a></li>
+        </ul>
+    </nav>
+
+    <section class="px-5 py-20 max-w-[1200px] mx-auto">
+        <div class="section-header text-center mb-[60px]">
+            <div class="font-bold text-[0.85rem] uppercase tracking-[2px] mb-2.5 text-[#b026ff]">Live Status & Format</div>
+            <h2 class="font-montserrat text-3xl md:text-4xl font-black tracking-tight mb-4 relative inline-block">현재 경기 방식 및 실시간 현황</h2>
+        </div>
+
+        <div class="grid grid-cols-1 gap-10">
+            <!-- 1st: Tournament Card -->
+            <div class="bg-inner-card-bg border border-[#222235] border-l-4 border-l-neon-red rounded-2xl p-6">
+                <h4 class="font-montserrat text-lg font-bold mb-3 text-neon-red">⚔️ 32강 ~ 결승 토너먼트 진행 대진표</h4>
+                <div class="w-full max-w-[700px] mx-auto">
+                    <img src="tournament.png" alt="대진표" class="w-full h-auto rounded-xl mt-3 border border-[#2d2d44]">
+                </div>
+            </div>
+
+            <!-- 2nd: Group Stage Accordions -->
+            <div class="bg-inner-card-bg border border-[#222235] border-l-4 border-l-[#b026ff] rounded-2xl p-6">
+                <h4 class="font-montserrat text-lg font-bold mb-3 text-[#b026ff]">📊 공식 조별 리그 세부 결과</h4>
+                <p class="text-xs text-text-gray mb-3">* 각 카드를 클릭하면 상세한 순위/전적/승점 표가 실시간 토글 방식으로 표시됩니다.</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-[15px] mt-[15px]">
+                    
+                    <!-- GROUP A -->
+                    <div class="bg-[#10101c] border border-[#2a2a40] rounded-xl p-5 cursor-pointer hover:border-[#b026ff] hover:bg-[#16162a] transition-all duration-300" onclick="toggleGroupTable('A')">
+                        <div class="font-montserrat text-lg font-black text-white mb-2.5 border-b border-[#222235] pb-1">GROUP A</div>
+                        <div class="mb-2"><span class="inline-block bg-[rgba(0,255,102,0.1)] text-neon-green border border-[rgba(0,255,102,0.3)] px-1.5 py-0.5 rounded text-xs font-bold mt-1 mr-1">🇲🇽 멕시코</span><span class="inline-block bg-[rgba(0,255,102,0.1)] text-neon-green border border-[rgba(0,255,102,0.3)] px-1.5 py-0.5 rounded text-xs font-bold mt-1 mr-1">🇿🇦 남아공</span></div>
+                        <span class="text-xs text-neon-blue">전적표 보기 &darr;</span>
+                        <div class="hidden mt-3 bg-[#09090f] rounded-lg p-2.5 border border-[#1f1f35]" id="table-container-A">
+                            <table class="w-full border-collapse text-xs text-center">
+                                <thead><tr class="bg-[#141425] text-white font-bold border-b-2 border-[#22223c]"><th class="p-1.5">순위/국가</th><th class="p-1.5">전적</th><th class="p-1.5">승점</th></tr></thead>
+                                <tbody>
+                                    <tr class="bg-[rgba(46,204,113,0.08)] text-neon-green font-bold border-b border-[#1c1c2d]"><td class="p-2">1위 🇲🇽 멕시코</td><td class="p-2">3승</td><td class="p-2">9점</td></tr>
+                                    <tr class="bg-[rgba(46,204,113,0.08)] text-neon-green font-bold border-b border-[#1c1c2d]"><td class="p-2">2위 🇿🇦 남아공</td><td class="p-2">1승 1무 1패</td><td class="p-2">4점</td></tr>
+                                    <tr class="bg-[rgba(231,76,60,0.08)] text-neon-red border-b border-[#1c1c2d]"><td class="p-2">3위 🇰🇷 대한민국</td><td class="p-2">1승 2패</td><td class="p-2">3점</td></tr>
+                                    <tr class="border-b border-[#1c1c2d] text-text-gray"><td class="p-2">4위 🇨🇿 체코</td><td class="p-2">1무 2패</td><td class="p-2">1점</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- GROUP B -->
+                    <div class="bg-[#10101c] border border-[#2a2a40] rounded-xl p-5 cursor-pointer hover:border-[#b026ff] hover:bg-[#16162a] transition-all duration-300" onclick="toggleGroupTable('B')">
+                        <div class="font-montserrat text-lg font-black text-white mb-2.5 border-b border-[#222235] pb-1">GROUP B</div>
+                        <div class="mb-2"><span class="inline-block bg-[rgba(0,255,102,0.1)] text-neon-green border border-[rgba(0,255,102,0.3)] px-1.5 py-0.5 rounded text-xs font-bold mt-1 mr-1">🇨🇭 스위스</span><span class="inline-block bg-[rgba(0,255,102,0.1)] text-neon-green border border-[rgba(0,255,102,0.3)] px-1.5 py-0.5 rounded text-xs font-bold mt-1 mr-1">🇨🇦 캐나다</span><span class="inline-block bg-[rgba(0,229,255,0.1)] text-neon-blue border border-[rgba(0,229,255,0.3)] px-1.5 py-0.5 rounded text-xs font-bold mt-1 mr-1">🇧🇦 보스니아(W)</span></div>
+                        <span class="text-xs text-neon-blue">전적표 보기 &darr;</span>
+                        <div class="hidden mt-3 bg-[#09090f] rounded-lg p-2.5 border border-[#1f1f35]" id="table-container-B">
+                            <table class="w-full border-collapse text-xs text-center">
+                                <thead><tr class="bg-[#141425] text-white font-bold border-b-2 border-[#22223c]"><th class="p-1.5">순위/국가</th><th class="p-1.5">전적</th><th class="p-1.5">승점</th></tr></thead>
+                                <tbody>
+                                    <tr class="bg-[rgba(46,204,113,0.08)] text-neon-green font-bold border-b border-[#1c1c2d]"><td class="p-2">1위 🇨🇭 스위스</td><td class="p-2">2승 1무</td><td class="p-2">7점</td></tr>
+                                    <tr class="bg-[rgba(46,204,113,0.08)] text-neon-green font-bold border-b border-[#1c1c2d]"><td class="p-2">2위 🇨🇦 캐나다</td><td class="p-2">1승 1무 1패</td><td class="p-2">4점</td></tr>
+                                    <tr class="bg-[rgba(46,204,113,0.08)] text-neon-green font-bold border-b border-[#1c1c2d]"><td class="p-2">3위 🇧🇦 보스니아</td><td class="p-2">1승 1무 1패</td><td class="p-2">4점</td></tr>
+                                    <tr class="border-b border-[#1c1c2d] text-text-gray"><td class="p-2">4위 🇶🇦 카타르</td><td class="p-2">1무 2패</td><td class="p-2">1점</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- GROUP C -->
+                    <div class="bg-[#10101c] border border-[#2a2a40] rounded-xl p-5 cursor-pointer hover:border-[#b026ff] hover:bg-[#16162a] transition-all duration-300" onclick="toggleGroupTable('C')">
+                        <div class="font-montserrat text-lg font-black text-white mb-2.5 border-b border-[#222235] pb-1">GROUP C</div>
+                        <div class="mb-2"><span class="inline-block bg-[rgba(0,255,102,0.1)] text-neon-green border border-[rgba(0,255,102,0.3)] px-1.5 py-0.5 rounded text-xs font-bold mt-1 mr-1">🇧🇷 브라질</span><span class="inline-block bg-[rgba(0,255,102,0.1)] text-neon-green border border-[rgba(0,255,102,0.3)] px-1.5 py-0.5 rounded text-xs font-bold mt-1 mr-1">🇲🇦 모로코</span></div>
+                        <span class="text-xs text-neon-blue">전적표 보기 &darr;</span>
+                        <div class="hidden mt-3 bg-[#09090f] rounded-lg p-2.5 border border-[#1f1f35]" id="table-container-C">
+                            <table class="w-full border-collapse text-xs text-center">
+                                <thead><tr class="bg-[#141425] text-white font-bold border-b-2 border-[#22223c]"><th class="p-1.5">순위/국가</th><th class="p-1.5">전적</th><th class="p-1.5">승점</th></tr></thead>
+                                <tbody>
+                                    <tr class="bg-[rgba(46,204,113,0.08)] text-neon-green font-bold border-b border-[#1c1c2d]"><td class="p-2">1위 🇧🇷 브라질</td><td class="p-2">2승 1무</td><td class="p-2">7점</td></tr>
+                                    <tr class="bg-[rgba(46,204,113,0.08)] text-neon-green font-bold border-b border-[#1c1c2d]"><td class="p-2">2위 🇲🇦 모로코</td><td class="p-2">2승 1무</td><td class="p-2">7점</td></tr>
+                                    <tr class="bg-[rgba(231,76,60,0.08)] text-neon-red border-b border-[#1c1c2d]"><td class="p-2">3위 🏴󠁧󠁢󠁳󠁣󠁴󠁿 스코틀랜드</td><td class="p-2">1승 2패</td><td class="p-2">3점</td></tr>
+                                    <tr class="border-b border-[#1c1c2d] text-text-gray"><td class="p-2">4위 🇭🇹 아이티</td><td class="p-2">3패</td><td class="p-2">0점</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- GROUP D -->
+                    <div class="bg-[#10101c] border border-[#2a2a40] rounded-xl p-5 cursor-pointer hover:border-[#b026ff] hover:bg-[#16162a] transition-all duration-300" onclick="toggleGroupTable('D')">
+                        <div class="font-montserrat text-lg font-black text-white mb-2.5 border-b border-[#222235] pb-1">GROUP D</div>
+                        <div class="mb-2"><span class="inline-block bg-[rgba(0,255,102,0.1)] text-neon-green border border-[rgba(0,255,102,0.3)] px-1.5 py-0.5 rounded text-xs font-bold mt-1 mr-1">🇺🇸 미국</span><span class="inline-block bg-[rgba(0,255,102,0.1)] text-neon-green border border-[rgba(0,255,102,0.3)] px-1.5 py-0.5 rounded text-xs font-bold mt-1 mr-1">🇦🇺 호주</span><span class="inline-block bg-[rgba(0,229,255,0.1)] text-neon-blue border border-[rgba(0,229,255,0.3)] px-1.5 py-0.5 rounded text-xs font-bold mt-1 mr-1">🇵🇾 파라과이(W)</span></div>
+                        <span class="text-xs text-neon-blue">전적표 보기 &darr;</span>
+                        <div class="hidden mt-3 bg-[#09090f] rounded-lg p-2.5 border border-[#1f1f35]" id="table-container-D">
+                            <table class="w-full border-collapse text-xs text-center">
+                                <thead><tr class="bg-[#141425] text-white font-bold border-b-2 border-[#22223c]"><th class="p-1.5">순위/국가</th><th class="p-1.5">전적</th><th class="p-1.5">승점</th></tr></thead>
+                                <tbody>
+                                    <tr class="bg-[rgba(46,204,113,0.08)] text-neon-green font-bold border-b border-[#1c1c2d]"><td class="p-2">1위 🇺🇸 미국</td><td class="p-2">2승 1패</td><td class="p-2">6점</td></tr>
+                                    <tr class="bg-[rgba(46,204,113,0.08)] text-neon-green font-bold border-b border-[#1c1c2d]"><td class="p-2">2위 🇦🇺 호주</td><td class="p-2">1승 1무 1패</td><td class="p-2">4점</td></tr>
+                                    <tr class="bg-[rgba(46,204,113,0.08)] text-neon-green font-bold border-b border-[#1c1c2d]"><td class="p-2">3위 🇵🇾 파라과이</td><td class="p-2">1승 1무 1패</td><td class="p-2">4점</td></tr>
+                                    <tr class="border-b border-[#1c1c2d] text-text-gray"><td class="p-2">4위 🇹🇷 튀르키예</td><td class="p-2">1승 2패</td><td class="p-2">3점</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- GROUP E -->
+                    <div class="bg-[#10101c] border border-[#2a2a40] rounded-xl p-5 cursor-pointer hover:border-[#b026ff] hover:bg-[#16162a] transition-all duration-300" onclick="toggleGroupTable('E')">
+                        <div class="font-montserrat text-lg font-black text-white mb-2.5 border-b border-[#222235] pb-1">GROUP E</div>
+                        <div class="mb-2"><span class="inline-block bg-[rgba(0,255,102,0.1)] text-neon-green border border-[rgba(0,255,102,0.3)] px-1.5 py-0.5 rounded text-xs font-bold mt-1 mr-1">🇩🇪 독일</span><span class="inline-block bg-[rgba(0,255,102,0.1)] text-neon-green border border-[rgba(0,255,102,0.3)] px-1.5 py-0.5 rounded text-xs font-bold mt-1 mr-1">🇨🇮 코트디부아르</span><span class="inline-block bg-[rgba(0,229,255,0.1)] text-neon-blue border border-[rgba(0,229,255,0.3)] px-1.5 py-0.5 rounded text-xs font-bold mt-1 mr-1">🇪🇨 에콰도르(W)</span></div>
+                        <span class="text-xs text-neon-blue">전적표 보기 &darr;</span>
+                        <div class="hidden mt-3 bg-[#09090f] rounded-lg p-2.5 border border-[#1f1f35]" id="table-container-E">
+                            <table class="w-full border-collapse text-xs text-center">
+                                <thead><tr class="bg-[#141425] text-white font-bold border-b-2 border-[#22223c]"><th class="p-1.5">순위/국가</th><th class="p-1.5">전적</th><th class="p-1.5">승점</th></tr></thead>
+                                <tbody>
+                                    <tr class="bg-[rgba(46,204,113,0.08)] text-neon-green font-bold border-b border-[#1c1c2d]"><td class="p-2">1위 🇩🇪 독일</td><td class="p-2">2승 1패</td><td class="p-2">6점</td></tr>
+                                    <tr class="bg-[rgba(46,204,113,0.08)] text-neon-green font-bold border-b border-[#1c1c2d]"><td class="p-2">2위 🇨🇮 코트디부아르</td><td class="p-2">2승 1패</td><td class="p-2">6점</td></tr>
+                                    <tr class="bg-[rgba(46,204,113,0.08)] text-neon-green font-bold border-b border-[#1c1c2d]"><td class="p-2">3위 🇪🇨 에콰도르</td><td class="p-2">1승 1무 1패</td><td class="p-2">4점</td></tr>
+                                    <tr class="border-b border-[#1c1c2d] text-text-gray"><td class="p-2">4위 🇨🇼 퀴라소</td><td class="p-2">1무 2패</td><td class="p-2">1점</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- GROUP F -->
+                    <div class="bg-[#10101c] border border-[#2a2a40] rounded-xl p-5 cursor-pointer hover:border-[#b026ff] hover:bg-[#16162a] transition-all duration-300" onclick="toggleGroupTable('F')">
+                        <div class="font-montserrat text-lg font-black text-white mb-2.5 border-b border-[#222235] pb-1">GROUP F</div>
+                        <div class="mb-2"><span class="inline-block bg-[rgba(0,255,102,0.1)] text-neon-green border border-[rgba(0,255,102,0.3)] px-1.5 py-0.5 rounded text-xs font-bold mt-1 mr-1">🇳🇱 네덜란드</span><span class="inline-block bg-[rgba(0,255,102,0.1)] text-neon-green border border-[rgba(0,255,102,0.3)] px-1.5 py-0.5 rounded text-xs font-bold mt-1 mr-1">🇯🇵 일본</span><span class="inline-block bg-[rgba(0,229,255,0.1)] text-neon-blue border border-[rgba(0,229,255,0.3)] px-1.5 py-0.5 rounded text-xs font-bold mt-1 mr-1">🇸🇪 스웨덴(W)</span></div>
+                        <span class="text-xs text-neon-blue">전적표 보기 &darr;</span>
+                        <div class="hidden mt-3 bg-[#09090f] rounded-lg p-2.5 border border-[#1f1f35]" id="table-container-F">
+                            <table class="w-full border-collapse text-xs text-center">
+                                <thead><tr class="bg-[#141425] text-white font-bold border-b-2 border-[#22223c]"><th class="p-1.5">순위/국가</th><th class="p-1.5">전적</th><th class="p-1.5">승점</th></tr></thead>
+                                <tbody>
+                                    <tr class="bg-[rgba(46,204,113,0.08)] text-neon-green font-bold border-b border-[#1c1c2d]"><td class="p-2">1위 🇳🇱 네덜란드</td><td class="p-2">2승 1무</td><td class="p-2">7점</td></tr>
+                                    <tr class="bg-[rgba(46,204,113,0.08)] text-neon-green font-bold border-b border-[#1c1c2d]"><td class="p-2">2위 🇯🇵 일본</td><td class="p-2">1승 2무</td><td class="p-2">5점</td></tr>
+                                    <tr class="bg-[rgba(46,204,113,0.08)] text-neon-green font-bold border-b border-[#1c1c2d]"><td class="p-2">3위 🇸🇪 스웨덴</td><td class="p-2">1승 1무 1패</td><td class="p-2">4점</td></tr>
+                                    <tr class="border-b border-[#1c1c2d] text-text-gray"><td class="p-2">4위 🇹🇳 튀니지</td><td class="p-2">3패</td><td class="p-2">0점</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- GROUP G -->
+                    <div class="bg-[#10101c] border border-[#2a2a40] rounded-xl p-5 cursor-pointer hover:border-[#b026ff] hover:bg-[#16162a] transition-all duration-300" onclick="toggleGroupTable('G')">
+                        <div class="font-montserrat text-lg font-black text-white mb-2.5 border-b border-[#222235] pb-1">GROUP G</div>
+                        <div class="mb-2"><span class="inline-block bg-[rgba(0,255,102,0.1)] text-neon-green border border-[rgba(0,255,102,0.3)] px-1.5 py-0.5 rounded text-xs font-bold mt-1 mr-1">🇧🇪 벨기에</span><span class="inline-block bg-[rgba(0,255,102,0.1)] text-neon-green border border-[rgba(0,255,102,0.3)] px-1.5 py-0.5 rounded text-xs font-bold mt-1 mr-1">🇪🇬 이집트</span></div>
+                        <span class="text-xs text-neon-blue">전적표 보기 &darr;</span>
+                        <div class="hidden mt-3 bg-[#09090f] rounded-lg p-2.5 border border-[#1f1f35]" id="table-container-G">
+                            <table class="w-full border-collapse text-xs text-center">
+                                <thead><tr class="bg-[#141425] text-white font-bold border-b-2 border-[#22223c]"><th class="p-1.5">순위/국가</th><th class="p-1.5">전적</th><th class="p-1.5">승점</th></tr></thead>
+                                <tbody>
+                                    <tr class="bg-[rgba(46,204,113,0.08)] text-neon-green font-bold border-b border-[#1c1c2d]"><td class="p-2">1위 🇧🇪 벨기에</td><td class="p-2">1승 2무</td><td class="p-2">5점</td></tr>
+                                    <tr class="bg-[rgba(46,204,113,0.08)] text-neon-green font-bold border-b border-[#1c1c2d]"><td class="p-2">2위 🇪🇬 이집트</td><td class="p-2">1승 2무</td><td class="p-2">5점</td></tr>
+                                    <tr class="bg-[rgba(231,76,60,0.08)] text-neon-red border-b border-[#1c1c2d]"><td class="p-2">3위 🇮🇷 이란</td><td class="p-2">3무</td><td class="p-2">3점</td></tr>
+                                    <tr class="border-b border-[#1c1c2d] text-text-gray"><td class="p-2">4위 🇳🇿 뉴질랜드</td><td class="p-2">1무 2패</td><td class="p-2">1점</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- GROUP H -->
+                    <div class="bg-[#10101c] border border-[#2a2a40] rounded-xl p-5 cursor-pointer hover:border-[#b026ff] hover:bg-[#16162a] transition-all duration-300" onclick="toggleGroupTable('H')">
+                        <div class="font-montserrat text-lg font-black text-white mb-2.5 border-b border-[#222235] pb-1">GROUP H</div>
+                        <div class="mb-2"><span class="inline-block bg-[rgba(0,255,102,0.1)] text-neon-green border border-[rgba(0,255,102,0.3)] px-1.5 py-0.5 rounded text-xs font-bold mt-1 mr-1">🇪🇸 스페인</span><span class="inline-block bg-[rgba(0,255,102,0.1)] text-neon-green border border-[rgba(0,255,102,0.3)] px-1.5 py-0.5 rounded text-xs font-bold mt-1 mr-1">🇨🇻 카보베르데</span></div>
+                        <span class="text-xs text-neon-blue">전적표 보기 &darr;</span>
+                        <div class="hidden mt-3 bg-[#09090f] rounded-lg p-2.5 border border-[#1f1f35]" id="table-container-H">
+                            <table class="w-full border-collapse text-xs text-center">
+                                <thead><tr class="bg-[#141425] text-white font-bold border-b-2 border-[#22223c]"><th class="p-1.5">순위/국가</th><th class="p-1.5">전적</th><th class="p-1.5">승점</th></tr></thead>
+                                <tbody>
+                                    <tr class="bg-[rgba(46,204,113,0.08)] text-neon-green font-bold border-b border-[#1c1c2d]"><td class="p-2">1위 🇪🇸 스페인</td><td class="p-2">2승 1무</td><td class="p-2">7점</td></tr>
+                                    <tr class="bg-[rgba(46,204,113,0.08)] text-neon-green font-bold border-b border-[#1c1c2d]"><td class="p-2">2위 🇨🇻 카보베르데</td><td class="p-2">3무</td><td class="p-2">3점</td></tr>
+                                    <tr class="bg-[rgba(231,76,60,0.08)] text-neon-red border-b border-[#1c1c2d]"><td class="p-2">3위 🇺🇾 우루과이</td><td class="p-2">2무 1패</td><td class="p-2">2점</td></tr>
+                                    <tr class="border-b border-[#1c1c2d] text-text-gray"><td class="p-2">4위 🇸🇦 사우디</td><td class="p-2">2무 1패</td><td class="p-2">2점</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- GROUP I -->
+                    <div class="bg-[#10101c] border border-[#2a2a40] rounded-xl p-5 cursor-pointer hover:border-[#b026ff] hover:bg-[#16162a] transition-all duration-300" onclick="toggleGroupTable('I')">
+                        <div class="font-montserrat text-lg font-black text-white mb-2.5 border-b border-[#222235] pb-1">GROUP I</div>
+                        <div class="mb-2"><span class="inline-block bg-[rgba(0,255,102,0.1)] text-neon-green border border-[rgba(0,255,102,0.3)] px-1.5 py-0.5 rounded text-xs font-bold mt-1 mr-1">🇫🇷 프랑스</span><span class="inline-block bg-[rgba(0,255,102,0.1)] text-neon-green border border-[rgba(0,255,102,0.3)] px-1.5 py-0.5 rounded text-xs font-bold mt-1 mr-1">🇳🇴 노르웨이</span><span class="inline-block bg-[rgba(0,229,255,0.1)] text-neon-blue border border-[rgba(0,229,255,0.3)] px-1.5 py-0.5 rounded text-xs font-bold mt-1 mr-1">🇸🇳 세네갈(W)</span></div>
+                        <span class="text-xs text-neon-blue">전적표 보기 &darr;</span>
+                        <div class="hidden mt-3 bg-[#09090f] rounded-lg p-2.5 border border-[#1f1f35]" id="table-container-I">
+                            <table class="w-full border-collapse text-xs text-center">
+                                <thead><tr class="bg-[#141425] text-white font-bold border-b-2 border-[#22223c]"><th class="p-1.5">순위/국가</th><th class="p-1.5">전적</th><th class="p-1.5">승점</th></tr></thead>
+                                <tbody>
+                                    <tr class="bg-[rgba(46,204,113,0.08)] text-neon-green font-bold border-b border-[#1c1c2d]"><td class="p-2">1위 🇫🇷 프랑스</td><td class="p-2">3승</td><td class="p-2">9점</td></tr>
+                                    <tr class="bg-[rgba(46,204,113,0.08)] text-neon-green font-bold border-b border-[#1c1c2d]"><td class="p-2">2위 🇳🇴 노르웨이</td><td class="p-2">2승 1패</td><td class="p-2">6점</td></tr>
+                                    <tr class="bg-[rgba(46,204,113,0.08)] text-neon-green font-bold border-b border-[#1c1c2d]"><td class="p-2">3위 🇸🇳 세네갈</td><td class="p-2">1승 2패</td><td class="p-2">3점</td></tr>
+                                    <tr class="border-b border-[#1c1c2d] text-text-gray"><td class="p-2">4위 🇮🇶 이라크</td><td class="p-2">3패</td><td class="p-2">0점</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- GROUP J -->
+                    <div class="bg-[#10101c] border border-[#2a2a40] rounded-xl p-5 cursor-pointer hover:border-[#b026ff] hover:bg-[#16162a] transition-all duration-300" onclick="toggleGroupTable('J')">
+                        <div class="font-montserrat text-lg font-black text-white mb-2.5 border-b border-[#222235] pb-1">GROUP J</div>
+                        <div class="mb-2"><span class="inline-block bg-[rgba(0,255,102,0.1)] text-neon-green border border-[rgba(0,255,102,0.3)] px-1.5 py-0.5 rounded text-xs font-bold mt-1 mr-1">🇦🇷 아르헨티나</span><span class="inline-block bg-[rgba(0,255,102,0.1)] text-neon-green border border-[rgba(0,255,102,0.3)] px-1.5 py-0.5 rounded text-xs font-bold mt-1 mr-1">🇦🇹 오스트리아</span><span class="inline-block bg-[rgba(0,229,255,0.1)] text-neon-blue border border-[rgba(0,229,255,0.3)] px-1.5 py-0.5 rounded text-xs font-bold mt-1 mr-1">🇩🇿 알제리(W)</span></div>
+                        <span class="text-xs text-neon-blue">전적표 보기 &darr;</span>
+                        <div class="hidden mt-3 bg-[#09090f] rounded-lg p-2.5 border border-[#1f1f35]" id="table-container-J">
+                            <table class="w-full border-collapse text-xs text-center">
+                                <thead><tr class="bg-[#141425] text-white font-bold border-b-2 border-[#22223c]"><th class="p-1.5">순위/국가</th><th class="p-1.5">전적</th><th class="p-1.5">승점</th></tr></thead>
+                                <tbody>
+                                    <tr class="bg-[rgba(46,204,113,0.08)] text-neon-green font-bold border-b border-[#1c1c2d]"><td class="p-2">1위 🇦🇷 아르헨티나</td><td class="p-2">3승</td><td class="p-2">9점</td></tr>
+                                    <tr class="bg-[rgba(46,204,113,0.08)] text-neon-green font-bold border-b border-[#1c1c2d]"><td class="p-2">2위 🇦🇹 오스트리아</td><td class="p-2">1승 1무 1패</td><td class="p-2">4점</td></tr>
+                                    <tr class="bg-[rgba(46,204,113,0.08)] text-neon-green font-bold border-b border-[#1c1c2d]"><td class="p-2">3위 🇩🇿 알제리</td><td class="p-2">1승 1무 1패</td><td class="p-2">4점</td></tr>
+                                    <tr class="border-b border-[#1c1c2d] text-text-gray"><td class="p-2">4위 🇯🇴 요르단</td><td class="p-2">3패</td><td class="p-2">0점</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- GROUP K -->
+                    <div class="bg-[#10101c] border border-[#2a2a40] rounded-xl p-5 cursor-pointer hover:border-[#b026ff] hover:bg-[#16162a] transition-all duration-300" onclick="toggleGroupTable('K')">
+                        <div class="font-montserrat text-lg font-black text-white mb-2.5 border-b border-[#222235] pb-1">GROUP K</div>
+                        <div class="mb-2"><span class="inline-block bg-[rgba(0,255,102,0.1)] text-neon-green border border-[rgba(0,255,102,0.3)] px-1.5 py-0.5 rounded text-xs font-bold mt-1 mr-1">🇨🇴 콜롬비아</span><span class="inline-block bg-[rgba(0,255,102,0.1)] text-neon-green border border-[rgba(0,255,102,0.3)] px-1.5 py-0.5 rounded text-xs font-bold mt-1 mr-1">🇵🇹 포르투갈</span><span class="inline-block bg-[rgba(0,229,255,0.1)] text-neon-blue border border-[rgba(0,229,255,0.3)] px-1.5 py-0.5 rounded text-xs font-bold mt-1 mr-1">🇨🇩 콩고민주(W)</span></div>
+                        <span class="text-xs text-neon-blue">전적표 보기 &darr;</span>
+                        <div class="hidden mt-3 bg-[#09090f] rounded-lg p-2.5 border border-[#1f1f35]" id="table-container-K">
+                            <table class="w-full border-collapse text-xs text-center">
+                                <thead><tr class="bg-[#141425] text-white font-bold border-b-2 border-[#22223c]"><th class="p-1.5">순위/국가</th><th class="p-1.5">전적</th><th class="p-1.5">승점</th></tr></thead>
+                                <tbody>
+                                    <tr class="bg-[rgba(46,204,113,0.08)] text-neon-green font-bold border-b border-[#1c1c2d]"><td class="p-2">1위 🇨🇴 콜롬비아</td><td class="p-2">2승 1무</td><td class="p-2">7점</td></tr>
+                                    <tr class="bg-[rgba(46,204,113,0.08)] text-neon-green font-bold border-b border-[#1c1c2d]"><td class="p-2">2위 🇵🇹 포르투갈</td><td class="p-2">1승 2무</td><td class="p-2">5점</td></tr>
+                                    <tr class="bg-[rgba(46,204,113,0.08)] text-neon-green font-bold border-b border-[#1c1c2d]"><td class="p-2">3위 🇨🇩 콩고민주공화국</td><td class="p-2">1승 1무 1패</td><td class="p-2">4점</td></tr>
+                                    <tr class="border-b border-[#1c1c2d] text-text-gray"><td class="p-2">4위 🇺🇿 우즈베키스탄</td><td class="p-2">3패</td><td class="p-2">0점</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- GROUP L -->
+                    <div class="bg-[#10101c] border border-[#2a2a40] rounded-xl p-5 cursor-pointer hover:border-[#b026ff] hover:bg-[#16162a] transition-all duration-300" onclick="toggleGroupTable('L')">
+                        <div class="font-montserrat text-lg font-black text-white mb-2.5 border-b border-[#222235] pb-1">GROUP L</div>
+                        <div class="mb-2"><span class="inline-block bg-[rgba(0,255,102,0.1)] text-neon-green border border-[rgba(0,255,102,0.3)] px-1.5 py-0.5 rounded text-xs font-bold mt-1 mr-1">🏴󠁧󠁢󠁥󠁮󠁧󠁿 잉글랜드</span><span class="inline-block bg-[rgba(0,255,102,0.1)] text-neon-green border border-[rgba(0,255,102,0.3)] px-1.5 py-0.5 rounded text-xs font-bold mt-1 mr-1">🇭🇷 크로아티아</span><span class="inline-block bg-[rgba(0,229,255,0.1)] text-neon-blue border border-[rgba(0,229,255,0.3)] px-1.5 py-0.5 rounded text-xs font-bold mt-1 mr-1">🇬🇭 가나(W)</span></div>
+                        <span class="text-xs text-neon-blue">전적표 보기 &darr;</span>
+                        <div class="hidden mt-3 bg-[#09090f] rounded-lg p-2.5 border border-[#1f1f35]" id="table-container-L">
+                            <table class="w-full border-collapse text-xs text-center">
+                                <thead><tr class="bg-[#141425] text-white font-bold border-b-2 border-[#22223c]"><th class="p-1.5">순위/국가</th><th class="p-1.5">전적</th><th class="p-1.5">승점</th></tr></thead>
+                                <tbody>
+                                    <tr class="bg-[rgba(46,204,113,0.08)] text-neon-green font-bold border-b border-[#1c1c2d]"><td class="p-2">1위 🏴󠁧󠁢󠁥󠁮󠁧󠁿 잉글랜드</td><td class="p-2">2승 1무</td><td class="p-2">7점</td></tr>
+                                    <tr class="bg-[rgba(46,204,113,0.08)] text-neon-green font-bold border-b border-[#1c1c2d]"><td class="p-2">2위 🇭🇷 크로아티아</td><td class="p-2">2승 1패</td><td class="p-2">6점</td></tr>
+                                    <tr class="bg-[rgba(46,204,113,0.08)] text-neon-green font-bold border-b border-[#1c1c2d]"><td class="p-2">3위 🇬🇭 가나</td><td class="p-2">1승 1무 1패</td><td class="p-2">4점</td></tr>
+                                    <tr class="border-b border-[#1c1c2d] text-text-gray"><td class="p-2">4위 🇵🇦 파나마</td><td class="p-2">3패</td><td class="p-2">0점</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- 3rd: 3rd Place Official Table -->
+            <div class="bg-inner-card-bg border border-[#222235] border-l-4 border-l-neon-green rounded-2xl p-6">
+                <h4 class="font-montserrat text-lg font-bold mb-3 text-neon-green">⚖️ 조 3위 간 종합 순위 비교 판정표</h4>
+                <p class="text-xs text-text-gray mb-3">* 동점 발생 시 판정 가이드 기준 순서: <strong>승점 ➔ 골득실 ➔ 다득점 ➔ 페어플레이 점수 ➔ 피파 랭킹</strong> 순으로 결정됩니다.</p>
+                <div class="overflow-x-auto">
+                    <table class="w-full border-collapse text-xs text-center min-w-[800px]">
+                        <thead>
+                            <tr class="bg-[#111] text-white border-b-2 border-[#22223c]">
+                                <th class="p-2">순위</th><th class="p-2">조</th><th class="p-2">국가</th><th class="p-2">경기</th><th class="p-2">승</th><th class="p-2">무</th><th class="p-2">패</th><th class="p-2">승점</th><th class="p-2">득실차</th><th class="p-2">득점</th><th class="p-2">페어플레이</th><th class="p-2">FIFA랭킹</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="bg-[rgba(46,204,113,0.08)] text-neon-green font-bold border-b border-[#1c1c2d]">
+                                <td class="p-2">1</td><td class="p-2">K</td><td class="p-2">🇨🇩 콩고민주공화국</td><td class="p-2">3</td><td class="p-2">1</td><td class="p-2">1</td><td class="p-2">1</td><td class="p-2">4</td><td class="p-2">+1</td><td class="p-2">4</td><td class="p-2">-2</td><td class="p-2">60위</td>
+                            </tr>
+                            <tr class="bg-[rgba(46,204,113,0.08)] text-neon-green font-bold border-b border-[#1c1c2d]">
+                                <td class="p-2">2</td><td class="p-2">F</td><td class="p-2">🇸🇪 스웨덴</td><td class="p-2">3</td><td class="p-2">1</td><td class="p-2">1</td><td class="p-2">1</td><td class="p-2">4</td><td class="p-2">0</td><td class="p-2">7</td><td class="p-2">-4</td><td class="p-2">25위</td>
+                            </tr>
+                            <tr class="bg-[rgba(46,204,113,0.08)] text-neon-green font-bold border-b border-[#1c1c2d]">
+                                <td class="p-2">3</td><td class="p-2">L</td><td class="p-2">🇬🇭 가나</td><td class="p-2">3</td><td class="p-2">1</td><td class="p-2">1</td><td class="p-2">1</td><td class="p-2">4</td><td class="p-2">0</td><td class="p-2">2</td><td class="p-2">-3</td><td class="p-2">68위</td>
+                            </tr>
+                            <tr class="bg-[rgba(46,204,113,0.08)] text-neon-green font-bold border-b border-[#1c1c2d]">
+                                <td class="p-2">4</td><td class="p-2">E</td><td class="p-2">🇪🇨 에콰도르</td><td class="p-2">3</td><td class="p-2">1</td><td class="p-2">1</td><td class="p-2">1</td><td class="p-2">4</td><td class="p-2">0</td><td class="p-2">2</td><td class="p-2">-5</td><td class="p-2">30위</td>
+                            </tr>
+                            <tr class="bg-[rgba(46,204,113,0.08)] text-neon-green font-bold border-b border-[#1c1c2d]">
+                                <td class="p-2">5</td><td class="p-2">B</td><td class="p-2">🇧🇦 보스니아</td><td class="p-2">3</td><td class="p-2">1</td><td class="p-2">1</td><td class="p-2">1</td><td class="p-2">4</td><td class="p-2">-1</td><td class="p-2">5</td><td class="p-2">-2</td><td class="p-2">74위</td>
+                            </tr>
+                            <tr class="bg-[rgba(46,204,113,0.08)] text-neon-green font-bold border-b border-[#1c1c2d]">
+                                <td class="p-2">6</td><td class="p-2">J</td><td class="p-2">🇩🇿 알제리</td><td class="p-2">3</td><td class="p-2">1</td><td class="p-2">1</td><td class="p-2">1</td><td class="p-2">4</td><td class="p-2">-2</td><td class="p-2">5</td><td class="p-2">-3</td><td class="p-2">44위</td>
+                            </tr>
+                            <tr class="bg-[rgba(46,204,113,0.08)] text-neon-green font-bold border-b border-[#1c1c2d]">
+                                <td class="p-2">7</td><td class="p-2">D</td><td class="p-2">🇵🇾 파라과이</td><td class="p-2">3</td><td class="p-2">1</td><td class="p-2">1</td><td class="p-2">1</td><td class="p-2">4</td><td class="p-2">-2</td><td class="p-2">2</td><td class="p-2">-4</td><td class="p-2">56위</td>
+                            </tr>
+                            <tr class="bg-[rgba(46,204,113,0.08)] text-neon-green font-bold border-b border-[#1c1c2d]">
+                                <td class="p-2">8</td><td class="p-2">I</td><td class="p-2">🇸🇳 세네갈</td><td class="p-2">3</td><td class="p-2">1</td><td class="p-2">0</td><td class="p-2">2</td><td class="p-2">3</td><td class="p-2">+2</td><td class="p-2">8</td><td class="p-2">-2</td><td class="p-2">21위</td>
+                            </tr>
+                            
+                            <!-- 탈락선 (9위 이하 Red 하이라이트) -->
+                            <tr class="bg-[rgba(231,76,60,0.08)] text-neon-red border-b border-[#1c1c2d]">
+                                <td class="p-2">9</td><td class="p-2">G</td><td class="p-2">🇮🇷 이란</td><td class="p-2">3</td><td class="p-2">0</td><td class="p-2">3</td><td class="p-2">0</td><td class="p-2">3</td><td class="p-2">0</td><td class="p-2">3</td><td class="p-2">-5</td><td class="p-2">20위</td>
+                            </tr>
+                            <tr class="bg-[rgba(231,76,60,0.08)] text-neon-red border-b border-[#1c1c2d]">
+                                <td class="p-2">10</td><td class="p-2">A</td><td class="p-2">🇰🇷 대한민국</td><td class="p-2">3</td><td class="p-2">1</td><td class="p-2">0</td><td class="p-2">2</td><td class="p-2">3</td><td class="p-2">-1</td><td class="p-2">2</td><td class="p-2">-3</td><td class="p-2">22위</td>
+                            </tr>
+                            <tr class="bg-[rgba(231,76,60,0.08)] text-neon-red border-b border-[#1c1c2d]">
+                                <td class="p-2">11</td><td class="p-2">C</td><td class="p-2">🏴󠁧󠁢󠁳󠁣󠁴󠁿 스코틀랜드</td><td class="p-2">3</td><td class="p-2">1</td><td class="p-2">0</td><td class="p-2">2</td><td class="p-2">3</td><td class="p-2">-3</td><td class="p-2">1</td><td class="p-2">-4</td><td class="p-2">48위</td>
+                            </tr>
+                            <tr class="bg-[rgba(231,76,60,0.08)] text-neon-red border-b border-[#1c1c2d]">
+                                <td class="p-2">12</td><td class="p-2">H</td><td class="p-2">🇺🇾 우루과이</td><td class="p-2">3</td><td class="p-2">0</td><td class="p-2">2</td><td class="p-2">1</td><td class="p-2">2</td><td class="p-2">-1</td><td class="p-2">3</td><td class="p-2">-6</td><td class="p-2">15위</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // 전적표 아코디언 인터랙션 토글 함수
+        function toggleGroupTable(groupId) {
+            const container = document.getElementById(`table-container-${groupId}`);
+            if (container) {
+                container.classList.toggle('hidden');
+            }
+        }
+        const navToggle = document.getElementById('navToggle');
+        const navLinks = document.getElementById('navLinks');
+        navToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('hidden'); navLinks.classList.toggle('flex'); navLinks.classList.toggle('flex-col'); navLinks.classList.toggle('absolute'); navLinks.classList.toggle('top-full'); navLinks.classList.toggle('left-0'); navLinks.classList.toggle('w-full'); navLinks.classList.toggle('bg-card-bg'); navLinks.classList.toggle('border-b'); navLinks.classList.toggle('border-[#1f1f2e]'); navLinks.classList.toggle('p-5'); navLinks.classList.toggle('gap-4'); navLinks.classList.toggle('text-center');
+        });
+    </script>
+</body>
+</html>

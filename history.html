@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>북중미 월드컵의 서사 | 2026 월드컵</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { 'bg-color': '#050508', 'card-bg': '#0d0d14', 'inner-card-bg': '#141420', 'neon-red': '#ff2a5f', 'neon-green': '#00ff66', 'neon-blue': '#00e5ff', 'text-gray': '#a0a0ab' },
+                    fontFamily: { montserrat: ['Montserrat', 'sans-serif'], roboto: ['Roboto', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-bg-color text-white font-roboto overflow-x-hidden leading-relaxed pt-[100px]">
+
+    <nav class="navbar fixed top-0 left-0 w-full bg-card-bg/85 backdrop-blur-md border-b border-[#1f1f2e] z-[2000] flex justify-between items-center px-[30px] py-4">
+        <a href="index.html" class="font-montserrat text-2xl font-black tracking-wider text-white">WE ARE 26</a>
+        <button class="nav-toggle flex flex-col gap-1 bg-none border-none cursor-pointer md:hidden" id="navToggle">
+            <span class="w-6 h-[3px] bg-white"></span><span class="w-6 h-[3px] bg-white"></span><span class="w-6 h-[3px] bg-white"></span>
+        </button>
+        <ul class="nav-links hidden md:flex gap-6 list-none" id="navLinks">
+            <li><a href="index.html" class="font-montserrat text-[0.95rem] font-bold uppercase py-1 text-text-gray hover:text-neon-blue">Home</a></li>
+            <li><a href="info.html" class="font-montserrat text-[0.95rem] font-bold uppercase py-1 text-text-gray hover:text-neon-blue">기본 정보</a></li>
+            <li><a href="rules.html" class="font-montserrat text-[0.95rem] font-bold uppercase py-1 text-text-gray hover:text-neon-blue">신설 규정</a></li>
+            <li><a href="history.html" class="font-montserrat text-[0.95rem] font-bold uppercase py-1 text-neon-red">월드컵 서사</a></li>
+            <li><a href="live.html" class="font-montserrat text-[0.95rem] font-bold uppercase py-1 text-text-gray hover:text-neon-blue">경기 현황</a></li>
+        </ul>
+    </nav>
+
+    <section class="px-5 py-20 max-w-[1200px] mx-auto">
+        <div class="section-header text-center mb-[60px]">
+            <div class="font-bold text-[0.85rem] uppercase tracking-[2px] mb-2.5 text-neon-red">Historic Narrative</div>
+            <h2 class="font-montserrat text-3xl md:text-4xl font-black tracking-tight mb-4 relative inline-block">북중미 월드컵의 서사</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div class="bg-inner-card-bg border border-[#222235] rounded-2xl p-6 transition-all duration-300">
+                <h4 class="font-montserrat text-lg font-bold mb-3 text-neon-red">✈️ 대륙적 이동과 도전의 서사</h4>
+                <p class="text-text-gray text-[0.95rem] leading-[1.7]">
+                    2026 월드컵은 총 48개국이 12개 조로 나뉘어 본선을 치르는 새로운 방식을 도입했습니다. 개최지가 미국, 캐나다, 멕시코 3국에 걸쳐 있어 경기장 간 거리가 수천 킬로미터에 달하며, 과거 우루과이 월드컵의 대항해 시대에 버금가는 이동의 고난과 도전의 서사를 새로 썼습니다.
+                </p>
+            </div>
+            <div class="bg-inner-card-bg border border-[#222235] rounded-2xl p-6 transition-all duration-300">
+                <h4 class="font-montserrat text-lg font-bold mb-3 text-neon-red">🤝 24년 만의 위대한 공동 개최</h4>
+                <p class="text-text-gray text-[0.95rem] leading-[1.7] mb-3">
+                    역사적인 <span class="text-neon-green font-bold">2002 한일 월드컵</span>의 뜨거웠던 함성 이후, 정확히 <span class="text-neon-blue font-bold">24년 만에</span> 다시 국경을 허물고 아우르는 거대한 연합 공동 개최의 장이 열렸습니다.
+                </p>
+                <p class="text-xs text-text-gray border-t border-[#222235] pt-2.5">
+                    2002 한일 월드컵은 대립하던 두 국가가 손을 맞잡으며 만들어낸 ‘화합과 기적의 서사’로, 2026 북중미 월드컵은 거대해진 글로벌 스포츠 산업의 규모에 맞춘 ‘규모의 경제와 대륙적 확장의 서사’입니다.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        const navToggle = document.getElementById('navToggle');
+        const navLinks = document.getElementById('navLinks');
+        navToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('hidden'); navLinks.classList.toggle('flex'); navLinks.classList.toggle('flex-col'); navLinks.classList.toggle('absolute'); navLinks.classList.toggle('top-full'); navLinks.classList.toggle('left-0'); navLinks.classList.toggle('w-full'); navLinks.classList.toggle('bg-card-bg'); navLinks.classList.toggle('border-b'); navLinks.classList.toggle('border-[#1f1f2e]'); navLinks.classList.toggle('p-5'); navLinks.classList.toggle('gap-4'); navLinks.classList.toggle('text-center');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>기본 정보 아카이브 | 2026 월드컵</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { 'bg-color': '#050508', 'card-bg': '#0d0d14', 'inner-card-bg': '#141420', 'neon-red': '#ff2a5f', 'neon-green': '#00ff66', 'neon-blue': '#00e5ff', 'text-gray': '#a0a0ab' },
+                    fontFamily: { montserrat: ['Montserrat', 'sans-serif'], roboto: ['Roboto', 'sans-serif'] },
+                    boxShadow: { 'glow-blue': '0 0 15px rgba(0, 229, 255, 0.6)' }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-bg-color text-white font-roboto overflow-x-hidden leading-relaxed pt-[100px]">
+
+    <nav class="navbar fixed top-0 left-0 w-full bg-card-bg/85 backdrop-blur-md border-b border-[#1f1f2e] z-[2000] flex justify-between items-center px-[30px] py-4">
+        <a href="guide.html" class="font-montserrat text-2xl font-black tracking-wider text-white">WE ARE 26</a>
+        <button class="nav-toggle flex flex-col gap-1 bg-none border-none cursor-pointer md:hidden" id="navToggle">
+            <span class="w-6 h-[3px] bg-white"></span><span class="w-6 h-[3px] bg-white"></span><span class="w-6 h-[3px] bg-white"></span>
+        </button>
+        <ul class="nav-links hidden md:flex gap-6 list-none" id="navLinks">
+            <li><a href="guide.html" class="font-montserrat text-[0.95rem] font-bold uppercase py-1 text-text-gray hover:text-neon-blue">Home</a></li>
+            <li><a href="info.html" class="font-montserrat text-[0.95rem] font-bold uppercase py-1 text-neon-blue drop-shadow-[0_0_15px_rgba(0,229,255,0.6)]">기본 정보</a></li>
+            <li><a href="rules.html" class="font-montserrat text-[0.95rem] font-bold uppercase py-1 text-text-gray hover:text-neon-blue">신설 규정</a></li>
+            <li><a href="history.html" class="font-montserrat text-[0.95rem] font-bold uppercase py-1 text-text-gray hover:text-neon-blue">월드컵 서사</a></li>
+            <li><a href="live.html" class="font-montserrat text-[0.95rem] font-bold uppercase py-1 text-text-gray hover:text-neon-blue">경기 현황</a></li>
+        </ul>
+    </nav>
+
+    <section class="px-5 py-20 max-w-[1200px] mx-auto">
+        <div class="section-header text-center mb-[60px]">
+            <div class="font-bold text-[0.85rem] uppercase tracking-[2px] mb-2.5 text-neon-blue">Official Identity</div>
+            <h2 class="font-montserrat text-3xl md:text-4xl font-black tracking-tight mb-4 relative inline-block after:content-[''] after:absolute after:bottom-[-8px] after:left-1/4 after:w-1/2 after:h-[3px] after:bg-neon-blue after:shadow-glow-blue">2026 월드컵 기본 정보 아카이브</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div class="bg-inner-card-bg border border-[#222235] rounded-2xl p-6 transition-all duration-300">
+                <h4 class="font-montserrat text-lg font-bold mb-3 text-neon-blue">💬 공식 슬로건</h4>
+                <p class="text-text-gray text-[0.95rem]"><span class="text-neon-blue font-bold text-ccd text-lg block mb-1.5">We are 26</span>선수뿐 아니라 팬, 개최 도시, 자원봉사자, 지역사회 등 모두가 월드컵을 함께 만들어 간다는 메시지를 담고 있습니다.</p>
+            </div>
+            <div class="bg-inner-card-bg border border-[#222235] rounded-2xl p-6 transition-all duration-300">
+                <h4 class="font-montserrat text-lg font-bold mb-3 text-neon-blue">🎨 상징 컬러</h4>
+                <p class="text-text-gray text-[0.95rem]"><span class="text-neon-red font-bold">Red</span>, <span class="text-neon-green font-bold">Green</span>, <span class="text-neon-blue font-bold">Blue</span> 의 조합으로 이루어져 있으며, 3개국이 공동 개최하는 월드컵인 만큼 '모두의 월드컵'이라는 메시지를 시각적으로 강렬하게 표현했습니다.</p>
+            </div>
+            <div class="bg-inner-card-bg border border-[#222235] rounded-2xl p-6 transition-all duration-300">
+                <h4 class="font-montserrat text-lg font-bold mb-3 text-neon-blue">🛡️ 상징 엠블럼</h4>
+                <img src="Emblem.jpg" alt="2026 FIFA World Cup Official Emblem" class="w-full h-auto rounded-xl mt-3 border border-[#2d2d44]">
+            </div>
+            <div class="bg-inner-card-bg border border-[#222235] rounded-2xl p-6 transition-all duration-300">
+                <h4 class="font-montserrat text-lg font-bold mb-3 text-neon-blue">⚽ 공식 공인구</h4>
+                <img src="MatchBall.jpg" alt="2026 FIFA World Cup Official Match Ball" class="w-full h-auto rounded-xl mt-3 border border-[#2d2d44]">
+            </div>
+        </div>
+    </section>
+
+    <script>
+        const navToggle = document.getElementById('navToggle');
+        const navLinks = document.getElementById('navLinks');
+        navToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('hidden'); navLinks.classList.toggle('flex'); navLinks.classList.toggle('flex-col'); navLinks.classList.toggle('absolute'); navLinks.classList.toggle('top-full'); navLinks.classList.toggle('left-0'); navLinks.classList.toggle('w-full'); navLinks.classList.toggle('bg-card-bg'); navLinks.classList.toggle('border-b'); navLinks.classList.toggle('border-[#1f1f2e]'); navLinks.classList.toggle('p-5'); navLinks.classList.toggle('gap-4'); navLinks.classList.toggle('text-center');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>신설 규정 가이드 | 2026 월드컵</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { 'bg-color': '#050508', 'card-bg': '#0d0d14', 'inner-card-bg': '#141420', 'neon-red': '#ff2a5f', 'neon-green': '#00ff66', 'neon-blue': '#00e5ff', 'text-gray': '#a0a0ab' },
+                    fontFamily: { montserrat: ['Montserrat', 'sans-serif'], roboto: ['Roboto', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-bg-color text-white font-roboto overflow-x-hidden leading-relaxed pt-[100px]">
+
+    <nav class="navbar fixed top-0 left-0 w-full bg-card-bg/85 backdrop-blur-md border-b border-[#1f1f2e] z-[2000] flex justify-between items-center px-[30px] py-4">
+        <a href="index.html" class="font-montserrat text-2xl font-black tracking-wider text-white">WE ARE 26</a>
+        <button class="nav-toggle flex flex-col gap-1 bg-none border-none cursor-pointer md:hidden" id="navToggle">
+            <span class="w-6 h-[3px] bg-white"></span><span class="w-6 h-[3px] bg-white"></span><span class="w-6 h-[3px] bg-white"></span>
+        </button>
+        <ul class="nav-links hidden md:flex gap-6 list-none" id="navLinks">
+            <li><a href="index.html" class="font-montserrat text-[0.95rem] font-bold uppercase py-1 text-text-gray hover:text-neon-blue">Home</a></li>
+            <li><a href="info.html" class="font-montserrat text-[0.95rem] font-bold uppercase py-1 text-text-gray hover:text-neon-blue">기본 정보</a></li>
+            <li><a href="rules.html" class="font-montserrat text-[0.95rem] font-bold uppercase py-1 text-neon-green">신설 규정</a></li>
+            <li><a href="history.html" class="font-montserrat text-[0.95rem] font-bold uppercase py-1 text-text-gray hover:text-neon-blue">월드컵 서사</a></li>
+            <li><a href="live.html" class="font-montserrat text-[0.95rem] font-bold uppercase py-1 text-text-gray hover:text-neon-blue">경기 현황</a></li>
+        </ul>
+    </nav>
+
+    <section class="px-5 py-20 max-w-[1200px] mx-auto">
+        <div class="section-header text-center mb-[60px]">
+            <div class="font-bold text-[0.85rem] uppercase tracking-[2px] mb-2.5 text-neon-green">New Regulations</div>
+            <h2 class="font-montserrat text-3xl md:text-4xl font-black tracking-tight mb-4 relative inline-block">그라운드의 신설 룰 가이드</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div class="bg-inner-card-bg border border-dashed border-neon-green rounded-2xl p-6 transition-all duration-300">
+                <h4 class="font-montserrat text-lg font-bold mb-3 text-neon-green">💧 하이드레이션 브레이크(Hydration Break)</h4>
+                <p class="text-text-gray text-[0.95rem]">선수 보호 및 쿨링을 위해 전반 22분과 후반 22분에 각각 3분씩 경기가 의무적으로 중단되며, 이 시간은 경기 종료 시 추가 시간에 그대로 반영됩니다.</p>
+            </div>
+            <div class="bg-inner-card-bg border border-[#222235] rounded-2xl p-6 transition-all duration-300">
+                <h4 class="font-montserrat text-lg font-bold mb-3 text-neon-green">🤫 입 가리고 대화 시 즉시 카드</h4>
+                <p class="text-text-gray text-[0.95rem]">선수들이 손이나 옷으로 입을 완전히 가린 채 말하면 즉시 경고 조치됩니다.</p>
+            </div>
+            <div class="bg-inner-card-bg border border-[#222235] rounded-2xl p-6 transition-all duration-300">
+                <h4 class="font-montserrat text-lg font-bold mb-3 text-neon-green">⏳ 키퍼 볼 소유 시간 제재 강화</h4>
+                <p class="text-text-gray text-[0.95rem]">골키퍼 고의 지연 적발 시 상대 팀에게 코너킥 혹은 박스 내 간접 프리킥 권한을 부여합니다.</p>
+            </div>
+            <div class="bg-inner-card-bg border border-[#222235] rounded-2xl p-6 transition-all duration-300">
+                <h4 class="font-montserrat text-lg font-bold mb-3 text-neon-green">⏱️ 교체 선수 퇴장 시간 제한</h4>
+                <p class="text-text-gray text-[0.95rem]">교체 아웃되는 선수는 가장 가까운 터치라인 밖으로 10초 이내에 퇴장해야 하며 지연 시 페널티가 부여됩니다.</p>
+            </div>
+            <div class="bg-inner-card-bg border border-[#222235] rounded-2xl p-6 transition-all duration-300">
+                <h4 class="font-montserrat text-lg font-bold mb-3 text-neon-green">📺 VAR 권한 확대</h4>
+                <p class="text-text-gray text-[0.95rem]">결정적 장면 외에도 코너킥/드로인 오심 오류까지 VAR 개입 권한이 전격 확대되었습니다.</p>
+            </div>
+            <div class="bg-inner-card-bg border border-[#222235] rounded-2xl p-6 transition-all duration-300">
+                <h4 class="font-montserrat text-lg font-bold mb-3 text-neon-green">🤖 반자동 오프사이드 기술 업그레이드</h4>
+                <p class="text-text-gray text-[0.95rem]">초고속 센서 싱크율이 향상되어 0.5초 만에 정확한 오프사이드 가상 그래픽을 중계방에 송출합니다.</p>
+            </div>
+            <div class="bg-inner-card-bg border border-[#222235] rounded-2xl p-6 transition-all duration-300 md:col-span-2">
+                <h4 class="font-montserrat text-lg font-bold mb-3 text-neon-green">📹 심판 바디캠(Bodycam) 도입</h4>
+                <p class="text-text-gray text-[0.95rem]">주심 유니폼에 초소형 고화질 바디캠을 장착하여 투명성을 극대화하고 독창적인 뷰를 선사합니다.</p>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        const navToggle = document.getElementById('navToggle');
+        const navLinks = document.getElementById('navLinks');
+        navToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('hidden'); navLinks.classList.toggle('flex'); navLinks.classList.toggle('flex-col'); navLinks.classList.toggle('absolute'); navLinks.classList.toggle('top-full'); navLinks.classList.toggle('left-0'); navLinks.classList.toggle('w-full'); navLinks.classList.toggle('bg-card-bg'); navLinks.classList.toggle('border-b'); navLinks.classList.toggle('border-[#1f1f2e]'); navLinks.classList.toggle('p-5'); navLinks.classList.toggle('gap-4'); navLinks.classList.toggle('text-center');
+        });
+    </script>
+</body>
+</html>
