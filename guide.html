@@ -27,12 +27,11 @@
             overflow-x: hidden;
         }
         
-        /* 다크모드일 때 대칭 순환하는 RGB 선형 에셋 동적 묘사 */
         .body-fifa-neon::before {
             content: '';
             position: absolute;
             inset: 0;
-            opacity: 0.5; /* 콘텐츠 집중을 위해 가이드 페이지는 투명도를 조금 더 제어 */
+            opacity: 0.25;
             z-index: 1;
             pointer-events: none;
             background-image: 
@@ -58,10 +57,9 @@
             color: #1a1a26 !important;
         }
         html.light-mode body::before {
-            display: none !important; /* 라이트 모드 시 네온 라인 무력화 */
+            display: none !important;
         }
         
-        /* 라이트 모드 시 헤더: 검정 배경 / 글자 및 토글 아이콘: 흰색 변환 */
         html.light-mode .navbar {
             background-color: #0d0d14 !important;
             border-bottom-color: #1f1f2e !important;
@@ -86,10 +84,10 @@
             background-color: #ffffff !important;
         }
         
-        html.light-mode h2, html.light-mode h3 {
+        html.light-mode h2, html.light-mode h3, html.light-mode #quizModal h3 {
             color: #0f172a !important;
         }
-        html.light-mode .text-text-gray {
+        html.light-mode .text-text-gray, html.light-mode #quizModal p {
             color: #475569 !important;
         }
         html.light-mode footer {
@@ -98,29 +96,28 @@
         }
 
         /* 라이트모드 카드 개별 파스텔 톤 배경색 제어 */
-        html.light-mode .card-pastel-blue {
-            background-color: #e0f2fe !important;
-            border-color: #bae6fd !important;
-        }
-        html.light-mode .card-pastel-green {
-            background-color: #dcfce7 !important;
-            border-color: #bbf7d0 !important;
-        }
-        html.light-mode .card-pastel-red {
-            background-color: #ffe4e6 !important;
-            border-color: #fecdd3 !important;
-        }
-        html.light-mode .card-pastel-purple {
-            background-color: #f3e8ff !important;
-            border-color: #e9d5ff !important;
-        }
+        html.light-mode .card-pastel-blue { background-color: #e0f2fe !important; border-color: #bae6fd !important; }
+        html.light-mode .card-pastel-green { background-color: #dcfce7 !important; border-color: #bbf7d0 !important; }
+        html.light-mode .card-pastel-red { background-color: #ffe4e6 !important; border-color: #fecdd3 !important; }
+        html.light-mode .card-pastel-purple { background-color: #f3e8ff !important; border-color: #e9d5ff !important; }
 
         html.light-mode .bg-card-bg:hover {
             box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08) !important;
             filter: brightness(0.97);
         }
+
+        /* 퀴즈 모달 라이트 모드 색상 보정 */
+        html.light-mode #quizModal .modal-inner {
+            background-color: #ffffff !important;
+            border-color: #e2e8f0 !important;
+            color: #1a1a26 !important;
+        }
+        html.light-mode #quizModal input {
+            background-color: #f1f5f9 !important;
+            border-color: #cbd5e1 !important;
+            color: #1a1a26 !important;
+        }
     </style>
-    <!-- 페이지 깜빡임(Flash) 방지를 위한 헤드 내 테마 선행 로드 스크립트 -->
     <script>
         (function() {
             const savedTheme = localStorage.getItem('site-theme');
@@ -145,7 +142,6 @@
                 <li><a href="live.html" class="font-montserrat text-[0.95rem] font-bold uppercase py-1 text-text-gray hover:text-neon-blue">경기 현황</a></li>
             </ul>
 
-            <!-- 테마 전환 토글 버튼 -->
             <button id="themeToggle" class="p-2 rounded-full border border-gray-700 hover:border-neon-blue transition-colors focus:outline-none">
                 <svg id="theme-sun" class="w-5 h-5 text-amber-400 block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z"/></svg>
                 <svg id="theme-moon" class="w-5 h-5 text-slate-700 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
@@ -158,14 +154,14 @@
     </nav>
 
     <!-- MAIN HUB CONTAINER -->
-    <section class="px-5 py-20 max-w-[1200px] mx-auto min-h-[calc(100vh-200px)] flex flex-col justify-center relative z-10">
-        <div class="text-center mb-[60px]">
+    <section class="px-5 py-16 max-w-[1200px] mx-auto min-h-[calc(100vh-200px)] flex flex-col justify-center relative z-10">
+        <div class="text-center mb-[50px]">
             <div class="font-bold text-[0.85rem] uppercase tracking-[2px] mb-2.5 text-neon-blue">2026 WORLD CUP ARCHIVE</div>
             <h2 class="font-montserrat text-3xl md:text-4xl font-black tracking-tight mb-4 relative inline-block">월드컵 카테고리 가이드</h2>
             <p class="text-text-gray text-sm md:text-base max-w-[600px] mx-auto mt-2">원하시는 카테고리를 선택하시면 해당 상세 아카이브 메뉴 페이지로 이동합니다.</p>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
             <!-- Card 1 -->
             <a href="info.html" class="group bg-card-bg card-pastel-blue border border-[#1a1a26] border-t-4 border-t-neon-blue rounded-2xl p-8 flex flex-col justify-between transition-all duration-300 hover:border-neon-blue hover:shadow-glow-blue hover:-translate-y-1.5">
                 <div>
@@ -206,7 +202,48 @@
                 <div class="text-xs font-bold uppercase tracking-wider text-[#b026ff] flex items-center gap-2">실시간 현황 보기 &rarr;</div>
             </a>
         </div>
+
+        <!-- 하단 QUIZ 진입 버튼 컴포넌트 -->
+        <div class="text-center">
+            <button onclick="openQuizModal()" class="px-12 py-4 bg-transparent text-white border-2 border-neon-red font-montserrat font-bold text-lg rounded-full shadow-glow-red tracking-wider transition-all duration-300 hover:bg-neon-red hover:text-black hover:shadow-[0_0_30px_rgba(255,42,95,0.9)] hover:scale-105 focus:outline-none">
+                🧠 CHALLENGE QUIZ
+            </button>
+        </div>
     </section>
+
+    <!-- QUIZ MODAL LAYER -->
+    <div id="quizModal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-[5000] hidden justify-center items-center p-5">
+        <div class="modal-inner bg-[#0d0d14] border border-[#1f1f2e] max-w-[550px] w-full rounded-2xl p-8 shadow-2xl relative">
+            <button onclick="closeQuizModal()" class="absolute top-5 right-5 text-gray-500 hover:text-white text-2xl font-bold focus:outline-none">&times;</button>
+            
+            <h3 class="font-montserrat text-2xl font-black mb-2 text-neon-green text-center">WE ARE 26 QUIZ</h3>
+            <p class="text-text-gray text-xs text-center mb-6">아카이브를 종합하는 3가지 문제를 모두 맞춰 비밀 게임 페이지를 해제하세요.</p>
+            
+            <div class="space-y-4">
+                <!-- Q1 -->
+                <div>
+                    <label class="block text-sm font-bold mb-1.5 text-white">1. 입가리고 말하다 최초로 경고 누적 퇴장 당한 선수 이름은?</label>
+                    <input type="text" id="ans1" placeholder="선수 이름을 입력하세요" class="w-full bg-[#141420] border border-[#2d2d44] text-white rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-neon-blue">
+                </div>
+                <!-- Q2 -->
+                <div>
+                    <label class="block text-sm font-bold mb-1.5 text-white">2. 24년 전 최초로 대륙 간 공동 개최를 성공한 월드컵 공식 명칭은?</label>
+                    <input type="text" id="ans2" placeholder="예: 독일 월드컵" class="w-full bg-[#141420] border border-[#2d2d44] text-white rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-neon-blue">
+                </div>
+                <!-- Q3 -->
+                <div>
+                    <label class="block text-sm font-bold mb-1.5 text-white">3. 2026 북중미 월드컵의 오피셜 슬로건은 무엇일까요?</label>
+                    <input type="text" id="ans3" placeholder="영문 슬로건 입력 (대소문자 무관)" class="w-full bg-[#141420] border border-[#2d2d44] text-white rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-neon-blue">
+                </div>
+            </div>
+
+            <div id="quizError" class="text-neon-red text-xs font-bold text-center mt-4 hidden">❌ 오답이 있습니다. 내용을 다시 확인해 주세요!</div>
+
+            <button onclick="checkQuizAnswers()" class="w-full mt-6 py-3 bg-neon-green text-black font-bold rounded-lg text-sm transition-all duration-300 hover:bg-[#00cc52] hover:scale-[1.02]">
+                정답 제출 및 검증하기
+            </button>
+        </div>
+    </div>
 
     <!-- FOOTER -->
     <footer class="border-t border-[#141424] py-10 text-center text-[#4a4a5e] text-sm font-montserrat relative z-10">
@@ -220,13 +257,11 @@
             navLinks.classList.toggle('hidden'); navLinks.classList.toggle('flex'); navLinks.classList.toggle('flex-col'); navLinks.classList.toggle('absolute'); navLinks.classList.toggle('top-full'); navLinks.classList.toggle('left-0'); navLinks.classList.toggle('w-full'); navLinks.classList.toggle('bg-card-bg'); navLinks.classList.toggle('border-b'); navLinks.classList.toggle('border-[#1f1f2e]'); navLinks.classList.toggle('p-5'); navLinks.classList.toggle('gap-4'); navLinks.classList.toggle('text-center');
         });
 
-        // 로컬 스토리지를 활용한 테마 싱크 기능 구현
         const themeToggle = document.getElementById('themeToggle');
         const htmlTag = document.documentElement;
         const sunIcon = document.getElementById('theme-sun');
         const moonIcon = document.getElementById('theme-moon');
 
-        // 페이지 로드 시 아이콘 상태 보정
         if (htmlTag.classList.contains('light-mode')) {
             sunIcon.classList.replace('block', 'hidden');
             moonIcon.classList.replace('hidden', 'block');
@@ -244,6 +279,41 @@
                 localStorage.setItem('site-theme', 'dark');
             }
         });
+
+        // 퀴즈 제어 스크립트 모듈
+        const quizModal = document.getElementById('quizModal');
+        const quizError = document.getElementById('quizError');
+
+        function openQuizModal() {
+            quizModal.classList.replace('hidden', 'flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeQuizModal() {
+            quizModal.classList.replace('flex', 'hidden');
+            document.body.style.overflow = '';
+            quizError.classList.add('hidden');
+        }
+
+        function checkQuizAnswers() {
+            // 사용자 입력 값 공백 제거 및 소문자 변환 가공
+            const a1 = document.getElementById('ans1').value.trim();
+            const a2 = document.getElementById('ans2').value.trim().replace(/\s+/g, ''); // 공백 완전 제거
+            const a3 = document.getElementById('ans3').value.trim().toLowerCase();
+
+            // 유연한 가시성 정답 판정 트리
+            const isCorrectQ1 = (a1 === '미겔 알미론' || a1 === '알미론' ||  a1 === 'Miguel Almiron');
+            const isCorrectQ2 = (a2 === '2002한일월드컵' || a2 === '한일월드컵' );
+            const isCorrectQ3 = (a3 === 'we are 26' || a3 === 'weare26');
+
+            if (isCorrectQ1 && isCorrectQ2 && isCorrectQ3) {
+                quizError.classList.add('hidden');
+                alert('🎉 축하합니다! 모든 퀴즈를 맞추셨습니다. Game 페이지로 이동합니다.');
+                window.location.href = 'game.html'; // 게임 페이지 라우팅 실행
+            } else {
+                quizError.classList.remove('hidden');
+            }
+        }
     </script>
 </body>
 </html>

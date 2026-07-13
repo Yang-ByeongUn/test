@@ -60,6 +60,7 @@
             border-color: #bbf7d0 !important;
             box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
         }
+        /* 입 가리고 대화 카드 점선 색상 라이트모드 보정 */
         html.light-mode .border-dashed {
             border-color: #22c55e !important;
         }
@@ -113,11 +114,13 @@
             <h2 class="font-montserrat text-3xl md:text-4xl font-black tracking-tight mb-4 relative inline-block">그라운드의 신설 룰 가이드</h2>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-            <div class="bg-inner-card-bg border border-dashed border-neon-green rounded-2xl p-6 transition-all duration-300">
+            <!-- 하이드레이션 브레이크 카드의 테두리를 일반 실선(#222235)으로 변경했습니다 -->
+            <div class="bg-inner-card-bg border border-[#222235] rounded-2xl p-6 transition-all duration-300">
                 <h4 class="font-montserrat text-lg font-bold mb-3 text-neon-green">💧 하이드레이션 브레이크(Hydration Break)</h4>
                 <p class="text-text-gray text-[0.95rem]">선수 보호 및 쿨링을 위해 전반 22분과 후반 22분에 각각 3분씩 경기가 의무적으로 중단되며, 이 시간은 경기 종료 시 추가 시간에 그대로 반영됩니다.</p>
             </div>
-            <div class="bg-inner-card-bg border border-[#222235] rounded-2xl p-6 transition-all duration-300">
+            <!-- 입 가리고 대화 시 즉시 카드에 초록색 점선 테두리(border-dashed border-neon-green)를 적용했습니다 -->
+            <div class="bg-inner-card-bg border border-dashed border-neon-green rounded-2xl p-6 transition-all duration-300">
                 <h4 class="font-montserrat text-lg font-bold mb-3 text-neon-green">🤫 입 가리고 대화 시 즉시 카드</h4>
                 <p class="text-text-gray text-[0.95rem]">선수들이 손이나 옷으로 입을 완전히 가린 채 말하면 즉시 경고 조치됩니다.</p>
             </div>
@@ -148,7 +151,7 @@
         const navToggle = document.getElementById('navToggle');
         const navLinks = document.getElementById('navLinks');
         navToggle.addEventListener('click', () => {
-            navLinks.classList.toggle('hidden'); navLinks.classList.toggle('flex'); navLinks.classList.toggle('flex-col'); navLinks.classList.toggle('absolute'); navLinks.classList.toggle('top-full'); navLinks.classList.toggle('left-0'); navLinks.github.toggle('w-full'); navLinks.classList.toggle('bg-card-bg'); navLinks.classList.toggle('border-b'); navLinks.classList.toggle('border-[#1f1f2e]'); navLinks.classList.toggle('p-5'); navLinks.classList.toggle('gap-4'); navLinks.classList.toggle('text-center');
+            navLinks.classList.toggle('hidden'); navLinks.classList.toggle('flex'); navLinks.classList.toggle('flex-col'); navLinks.classList.toggle('absolute'); navLinks.classList.toggle('top-full'); navLinks.classList.toggle('left-0'); navLinks.classList.toggle('w-full'); navLinks.classList.toggle('bg-card-bg'); navLinks.classList.toggle('border-b'); navLinks.classList.toggle('border-[#1f1f2e]'); navLinks.classList.toggle('p-5'); navLinks.classList.toggle('gap-4'); navLinks.classList.toggle('text-center');
         });
 
         const themeToggle = document.getElementById('themeToggle');
