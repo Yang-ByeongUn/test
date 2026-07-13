@@ -336,8 +336,11 @@
 
             fetch('/.netlify/functions/get-scores')
                 .then(res => res.json())
-                .then(data => {
-                    if (!data || data.length === 0) {
+                .then(rawData => {
+                    // Netlify Database 응답 구조 예외 처리 (배열 포맷 추출)
+                    let data = Array.isArray(rawData) ? rawData : (rawData.rows || rawData.data || []);
+                    
+                    if (data.length === 0) {
                         leaderboardBody.innerHTML = `<tr><td colspan="3" class="p-8 text-text-gray">등록된 랭킹 데이터가 없습니다.</td></tr>`;
                         return;
                     }
@@ -345,13 +348,11 @@
                     leaderboardBody.innerHTML = "";
                     data.slice(0, 10).forEach((row, idx) => {
                         const rank = idx + 1;
-                        // 메달 스킨 분기 처리
                         let rankBadge = rank;
                         if (rank === 1) rankBadge = '🥇';
                         else if (rank === 2) rankBadge = '🥈';
                         else if (rank === 3) rankBadge = '🥉';
 
-                        // 1,2,3등에 부드러운 배경색 가속 패치
                         const rowClass = rank <= 3 ? "bg-inner-card-bg/40 font-bold" : "";
 
                         leaderboardBody.innerHTML += `
