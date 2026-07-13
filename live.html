@@ -18,21 +18,143 @@
             }
         }
     </script>
+    <style>
+        /* 라이트 모드 오버라이드 스타일 */
+        html.light-mode {
+            background-color: #f8f9fa !important;
+            color: #1a1a26 !important;
+        }
+        html.light-mode body {
+            background-color: #f8f9fa !important;
+            color: #1a1a26 !important;
+        }
+        
+        /* 라이트 모드 시 헤더: 검정 배경 / 글자 및 토글 아이콘: 흰색 변환 */
+        html.light-mode .navbar {
+            background-color: #0d0d14 !important;
+            border-bottom-color: #1f1f2e !important;
+        }
+        html.light-mode .navbar a, 
+        html.light-mode .navbar .nav-links a {
+            color: #ffffff !important;
+        }
+        html.light-mode .navbar .nav-links a:hover {
+            color: #00e5ff !important;
+        }
+        html.light-mode #themeToggle {
+            border-color: #4a5568 !important;
+        }
+        html.light-mode #themeToggle:hover {
+            border-color: #00e5ff !important;
+        }
+        html.light-mode #theme-moon {
+            color: #ffffff !important;
+        }
+        html.light-mode .nav-toggle span {
+            background-color: #ffffff !important;
+        }
+
+        /* 메인 대형 카드 컴포넌트에 은은한 파스텔 퍼플 톤 배경 반영 */
+        html.light-mode .bg-inner-card-bg {
+            background-color: #f3e8ff !important;
+            border-color: #e9d5ff !important;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        /* 조별리그 개별 카드(GROUP A~L)마다 파스텔 퍼플 배경색 반영 */
+        html.light-mode .bg-\[\#10101c\] {
+            background-color: #faefe6 !important;
+            border-color: #ebdcd0 !important;
+        }
+        html.light-mode .bg-\[\#10101c\]:hover {
+            background-color: #f5e4da !important;
+            filter: brightness(0.98);
+        }
+
+        /* 라이트 모드 시 국가 이름 배지 가독성 개선 오버라이드 */
+        html.light-mode .inline-block.text-neon-green {
+            background-color: #e2fbe8 !important;
+            color: #166534 !important;
+            border-color: #bbf7d0 !important;
+        }
+        html.light-mode .inline-block.text-neon-blue {
+            background-color: #e0f2fe !important;
+            color: #0369a1 !important;
+            border-color: #bae6fd !important;
+        }
+
+        /* 라이트 모드일 때 전적표 보기 텍스트 색상을 검정색으로 강제 오버라이드 */
+        html.light-mode span.text-neon-blue {
+            color: #000000 !important;
+            font-weight: 700;
+        }
+
+        /* 테이블 및 토글 컨테이너 라이트모드 최적화 */
+        html.light-mode .bg-\[\#09090f\] {
+            background-color: #ffffff !important;
+            border-color: #e2e8f0 !important;
+        }
+        
+        html.light-mode h2, html.light-mode h4, html.light-mode .text-white {
+            color: #0f172a !important;
+        }
+        html.light-mode .text-text-gray, html.light-mode p {
+            color: #475569 !important;
+        }
+        html.light-mode .border-b, html.light-mode .border-[#222235] {
+            border-color: #cbd5e1 !important;
+        }
+        
+        /* 내부 테이블 헤더 및 데이터 행 보정 */
+        html.light-mode tr.bg-\[\#141425\], html.light-mode tr.bg-\[\#111\] {
+            background-color: #e2e8f0 !important;
+        }
+        html.light-mode tr.bg-\[\#141425\] th, html.light-mode tr.bg-\[\#111\] th {
+            color: #0f172a !important;
+            border-bottom-color: #cbd5e1 !important;
+        }
+        html.light-mode td {
+            color: #334155 !important;
+            border-bottom-color: #e2e8f0 !important;
+        }
+        html.light-mode img {
+            border-color: #cbd5e1 !important;
+        }
+    </style>
+    <!-- 테마 선행 로드 스크립트 (깜빡임 방지) -->
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('site-theme');
+            if (savedTheme === 'light') {
+                document.documentElement.classList.add('light-mode');
+            }
+        })();
+    </script>
 </head>
 <body class="bg-bg-color text-white font-roboto overflow-x-hidden leading-relaxed pt-[100px]">
 
     <nav class="navbar fixed top-0 left-0 w-full bg-card-bg/85 backdrop-blur-md border-b border-[#1f1f2e] z-[2000] flex justify-between items-center px-[30px] py-4">
-        <a href="index.html" class="font-montserrat text-2xl font-black tracking-wider text-white">WE ARE 26</a>
-        <button class="nav-toggle flex flex-col gap-1 bg-none border-none cursor-pointer md:hidden" id="navToggle">
-            <span class="w-6 h-[3px] bg-white"></span><span class="w-6 h-[3px] bg-white"></span><span class="w-6 h-[3px] bg-white"></span>
-        </button>
-        <ul class="nav-links hidden md:flex gap-6 list-none" id="navLinks">
-            <li><a href="guide.html" class="font-montserrat text-[0.95rem] font-bold uppercase py-1 text-text-gray hover:text-neon-blue">Home</a></li>
-            <li><a href="info.html" class="font-montserrat text-[0.95rem] font-bold uppercase py-1 text-text-gray hover:text-neon-blue">기본 정보</a></li>
-            <li><a href="rules.html" class="font-montserrat text-[0.95rem] font-bold uppercase py-1 text-text-gray hover:text-neon-blue">신설 규정</a></li>
-            <li><a href="history.html" class="font-montserrat text-[0.95rem] font-bold uppercase py-1 text-text-gray hover:text-neon-blue">월드컵 서사</a></li>
-            <li><a href="live.html" class="font-montserrat text-[0.95rem] font-bold uppercase py-1 text-[#b026ff]">경기 현황</a></li>
-        </ul>
+        <a href="guide.html" class="font-montserrat text-2xl font-black tracking-wider text-white">WE ARE 26</a>
+        
+        <div class="flex items-center gap-4">
+            <ul class="nav-links hidden md:flex gap-6 list-none" id="navLinks">
+                <li><a href="guide.html" class="font-montserrat text-[0.95rem] font-bold uppercase py-1 text-text-gray hover:text-neon-blue">Home</a></li>
+                <li><a href="info.html" class="font-montserrat text-[0.95rem] font-bold uppercase py-1 text-text-gray hover:text-neon-blue">기본 정보</a></li>
+                <li><a href="rules.html" class="font-montserrat text-[0.95rem] font-bold uppercase py-1 text-text-gray hover:text-neon-blue">신설 규정</a></li>
+                <li><a href="history.html" class="font-montserrat text-[0.95rem] font-bold uppercase py-1 text-text-gray hover:text-neon-blue">월드컵 서사</a></li>
+                <li><a href="live.html" class="font-montserrat text-[0.95rem] font-bold uppercase py-1 text-[#b026ff]">경기 현황</a></li>
+            </ul>
+
+            <!-- 테마 전환 토글 버튼 -->
+            <button id="themeToggle" class="p-2 rounded-full border border-gray-700 hover:border-neon-blue transition-colors focus:outline-none" aria-label="화면 모드 변경">
+                <svg id="theme-sun" class="w-5 h-5 text-amber-400 block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z"/></svg>
+                <svg id="theme-moon" class="w-5 h-5 text-slate-700 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+            </button>
+
+            <button class="nav-toggle flex flex-col gap-1 bg-none border-none cursor-pointer md:hidden" id="navToggle">
+                <span class="w-6 h-[3px] bg-white"></span><span class="w-6 h-[3px] bg-white"></span><span class="w-6 h-[3px] bg-white"></span>
+            </button>
+        </div>
     </nav>
 
     <section class="px-5 py-20 max-w-[1200px] mx-auto">
@@ -54,7 +176,7 @@
             <div class="bg-inner-card-bg border border-[#222235] border-l-4 border-l-[#b026ff] rounded-2xl p-6">
                 <h4 class="font-montserrat text-lg font-bold mb-3 text-[#b026ff]">📊 공식 조별 리그 세부 결과</h4>
                 <p class="text-xs text-text-gray mb-3">* 각 카드를 클릭하면 상세한 순위/전적/승점 표가 실시간 토글 방식으로 표시됩니다.</p>
-                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-[15px] mt-[15px]">
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 items-start gap-[15px] mt-[15px]">
                     
                     <!-- GROUP A -->
                     <div class="bg-[#10101c] border border-[#2a2a40] rounded-xl p-5 cursor-pointer hover:border-[#b026ff] hover:bg-[#16162a] transition-all duration-300" onclick="toggleGroupTable('A')">
@@ -333,7 +455,6 @@
     </section>
 
     <script>
-        // 전적표 아코디언 인터랙션 토글 함수
         function toggleGroupTable(groupId) {
             const container = document.getElementById(`table-container-${groupId}`);
             if (container) {
@@ -344,6 +465,31 @@
         const navLinks = document.getElementById('navLinks');
         navToggle.addEventListener('click', () => {
             navLinks.classList.toggle('hidden'); navLinks.classList.toggle('flex'); navLinks.classList.toggle('flex-col'); navLinks.classList.toggle('absolute'); navLinks.classList.toggle('top-full'); navLinks.classList.toggle('left-0'); navLinks.classList.toggle('w-full'); navLinks.classList.toggle('bg-card-bg'); navLinks.classList.toggle('border-b'); navLinks.classList.toggle('border-[#1f1f2e]'); navLinks.classList.toggle('p-5'); navLinks.classList.toggle('gap-4'); navLinks.classList.toggle('text-center');
+        });
+
+        // 로컬 스토리지를 활용한 테마 싱크 기능 구현
+        const themeToggle = document.getElementById('themeToggle');
+        const htmlTag = document.documentElement;
+        const sunIcon = document.getElementById('theme-sun');
+        const moonIcon = document.getElementById('theme-moon');
+
+        // 페이지 로드 시 아이콘 상태 보정
+        if (htmlTag.classList.contains('light-mode')) {
+            sunIcon.classList.replace('block', 'hidden');
+            moonIcon.classList.replace('hidden', 'block');
+        }
+
+        themeToggle.addEventListener('click', () => {
+            htmlTag.classList.toggle('light-mode');
+            if (htmlTag.classList.contains('light-mode')) {
+                sunIcon.classList.replace('block', 'hidden');
+                moonIcon.classList.replace('hidden', 'block');
+                localStorage.setItem('site-theme', 'light');
+            } else {
+                moonIcon.classList.replace('block', 'hidden');
+                sunIcon.classList.replace('hidden', 'block');
+                localStorage.setItem('site-theme', 'dark');
+            }
         });
     </script>
 </body>

@@ -38,50 +38,171 @@
         }
     </script>
     <style>
-        /* 테크니컬 백그라운드 그리드 애니메이션 유지 */
-        .hero-grid::before {
+        /* --- FIFA 2026 오피셜 다단 네온 트랙 디자인 아키텍처 (다크 모드 전용) --- */
+        .hero-fifa-neon {
+            position: relative;
+            background: #030305;
+            overflow: hidden;
+        }
+        
+        /* 다크모드일 때 터널처럼 대칭 순환하는 RGB 선형 에셋 동적 묘사 */
+        .hero-fifa-neon::before {
             content: '';
             position: absolute;
-            width: 200%;
-            height: 200%;
-            top: -50%;
-            left: -50%;
-            background-image: 
-                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-            background-size: 50px 50px;
-            transform: perspective(500px) rotateX(60deg);
+            inset: 0;
+            opacity: 1; /* 텍스트 가독성을 위해 적정 명도 제어 */
             z-index: 1;
-            opacity: 0.5;
-            animation: gridMove 20s linear infinite;
+            pointer-events: none;
+            background-image: 
+                /* 1층: 블루 라인 그룹 레이어 패턴 */
+                repeating-linear-gradient(0deg, transparent, transparent 38px, rgba(0, 229, 255, 0.6) 40px, transparent 42px),
+                repeating-linear-gradient(90deg, transparent, transparent 38px, rgba(0, 229, 255, 0.6) 40px, transparent 42px),
+                /* 2층: 레드 라인 그룹 레이어 패턴 */
+                repeating-linear-gradient(0deg, transparent, transparent 58px, rgba(255, 42, 95, 0.6) 60px, transparent 62px),
+                repeating-linear-gradient(90deg, transparent, transparent 58px, rgba(255, 42, 95, 0.6) 60px, transparent 62px),
+                /* 3층: 그린 라인 그룹 레이어 패턴 */
+                repeating-linear-gradient(0deg, transparent, transparent 78px, rgba(0, 255, 102, 0.6) 80px, transparent 82px),
+                repeating-linear-gradient(90deg, transparent, transparent 78px, rgba(0, 255, 102, 0.6) 80px, transparent 82px);
+            background-size: 160px 160px;
+            background-position: center center;
+            /* 테두리를 둥글게 밀어내 트랙 구조를 시각화하는 마스킹 가이드 */
+            mask-image: radial-gradient(circle at center, transparent 15%, #000 85%);
+            -webkit-mask-image: radial-gradient(circle at center, transparent 15%, #000 85%);
         }
-        @keyframes gridMove {
-            0% { transform: perspective(500px) rotateX(60deg) translateY(0); }
-            100% { transform: perspective(500px) rotateX(60deg) translateY(50px); }
+
+        /* 둥근 사각형 네온 트랙 효과를 증폭하기 위한 추가 중앙 파동 레이어 */
+        .hero-fifa-neon::after {
+            content: '';
+            position: absolute;
+            width: 140vmax;
+            height: 140vmax;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 2;
+            pointer-events: none;
+            border-radius: 45%; /* 직선성과 곡선성이 만나는 피파 엠블럼 외곽선 구조 모사 */
+            background: transparent;
+            box-shadow: 
+                inset 0 0 60px rgba(0, 229, 255, 0.2),
+                inset 80px 80px 120px rgba(255, 42, 95, 0.15),
+                inset -80px -80px 120px rgba(0, 255, 102, 0.15);
+            animation: trackRotate 35s linear infinite;
+        }
+
+        @keyframes trackRotate {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        /* 라이트 모드 오버라이드 스타일 */
+        html.light-mode {
+            background-color: #f8f9fa !important;
+            color: #1a1a26 !important;
+        }
+        html.light-mode body {
+            background-color: #f8f9fa !important;
+            color: #1a1a26 !important;
+        }
+        
+        /* 라이트 모드 시 헤더: 검정 배경 / 글자 및 토글 아이콘: 흰색 변환 */
+        html.light-mode .navbar {
+            background-color: #0d0d14 !important;
+            border-bottom-color: #1f1f2e !important;
+        }
+        html.light-mode .navbar a, 
+        html.light-mode .navbar .nav-links a {
+            color: #ffffff !important;
+        }
+        html.light-mode .navbar .nav-links a:hover {
+            color: #00e5ff !important;
+        }
+        html.light-mode #themeToggle {
+            border-color: #4a5568 !important;
+        }
+        html.light-mode #themeToggle:hover {
+            border-color: #00e5ff !important;
+        }
+        html.light-mode #theme-moon {
+            color: #ffffff !important;
+        }
+        html.light-mode .nav-toggle span {
+            background-color: #ffffff !important;
+        }
+
+        /* 라이트 모드 시 네온 트랙 이펙트 일괄 제거 및 화이트 그라디언트 전환 */
+        html.light-mode #hero {
+            background: radial-gradient(circle at center, #ffffff 0%, #f1f3f5 100%) !important;
+        }
+        html.light-mode #hero::before,
+        html.light-mode #hero::after {
+            display: none !important; /* 라이트 모드 가독성을 위해 네온 선 무력화 */
+        }
+        html.light-mode h1 {
+            background: linear-gradient(135deg, #0f172a 30%, #334155 100%) !important;
+            -webkit-background-clip: text !important;
+            -webkit-text-fill-color: transparent !important;
+        }
+        html.light-mode .hero-desc {
+            color: #475569 !important;
+        }
+        
+        html.light-mode .btn-enter {
+            color: #1a1a26 !important;
+            border-color: #ff2a5f !important;
+            background-color: rgba(255, 42, 95, 0.05);
+        }
+        html.light-mode .btn-enter:hover {
+            color: #ffffff !important;
+            background-color: #ff2a5f !important;
+        }
+        
+        html.light-mode footer {
+            border-top-color: #e2e8f0 !important;
+            color: #64748b !important;
         }
     </style>
+    <!-- 테마 선행 로드 스크립트 (깜빡임 방지) -->
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('site-theme');
+            if (savedTheme === 'light') {
+                document.documentElement.classList.add('light-mode');
+            }
+        })();
+    </script>
 </head>
 <body class="bg-bg-color text-white font-roboto overflow-x-hidden leading-relaxed">
 
     <!-- 공통 네비게이션 바 -->
     <nav class="navbar fixed top-0 left-0 w-full bg-card-bg/85 backdrop-blur-md border-b border-[#1f1f2e] z-[2000] flex justify-between items-center px-[30px] py-4 transition-all duration-300">
         <a href="index.html" class="font-montserrat text-2xl font-black tracking-wider text-white">WE ARE 26</a>
-        <button class="nav-toggle flex flex-col gap-1 bg-none border-none cursor-pointer md:hidden" id="navToggle">
-            <span class="w-6 h-[3px] bg-white transition-all duration-300"></span>
-            <span class="w-6 h-[3px] bg-white transition-all duration-300"></span>
-            <span class="w-6 h-[3px] bg-white transition-all duration-300"></span>
-        </button>
-        <ul class="nav-links hidden md:flex gap-6 list-none" id="navLinks">
-            <li><a href="guide.html" class="font-montserrat text-[0.95rem] font-bold uppercase transition-all duration-300 py-1 text-text-gray hover:text-neon-blue">Home</a></li>
-            <li><a href="info.html" class="font-montserrat text-[0.95rem] font-bold uppercase transition-all duration-300 py-1 text-text-gray hover:text-neon-blue">기본 정보</a></li>
-            <li><a href="rules.html" class="font-montserrat text-[0.95rem] font-bold uppercase transition-all duration-300 py-1 text-text-gray hover:text-neon-blue">신설 규정</a></li>
-            <li><a href="history.html" class="font-montserrat text-[0.95rem] font-bold uppercase transition-all duration-300 py-1 text-text-gray hover:text-neon-blue">월드컵 서사</a></li>
-            <li><a href="live.html" class="font-montserrat text-[0.95rem] font-bold uppercase transition-all duration-300 py-1 text-text-gray hover:text-neon-blue">경기 현황</a></li>
-        </ul>
+        
+        <div class="flex items-center gap-4">
+            <ul class="nav-links hidden md:flex gap-6 list-none" id="navLinks">
+                <li><a href="guide.html" class="font-montserrat text-[0.95rem] font-bold uppercase transition-all duration-300 py-1 text-text-gray hover:text-neon-blue">Home</a></li>
+                <li><a href="info.html" class="font-montserrat text-[0.95rem] font-bold uppercase transition-all duration-300 py-1 text-text-gray hover:text-neon-blue">기본 정보</a></li>
+                <li><a href="rules.html" class="font-montserrat text-[0.95rem] font-bold uppercase transition-all duration-300 py-1 text-text-gray hover:text-neon-blue">신설 규정</a></li>
+                <li><a href="history.html" class="font-montserrat text-[0.95rem] font-bold uppercase transition-all duration-300 py-1 text-text-gray hover:text-neon-blue">월드컵 서사</a></li>
+                <li><a href="live.html" class="font-montserrat text-[0.95rem] font-bold uppercase transition-all duration-300 py-1 text-text-gray hover:text-neon-blue">경기 현황</a></li>
+            </ul>
+
+            <!-- 테마 전환 토글 버튼 -->
+            <button id="themeToggle" class="p-2 rounded-full border border-gray-700 hover:border-neon-blue transition-colors focus:outline-none" aria-label="화면 모드 변경">
+                <svg id="theme-sun" class="w-5 h-5 text-amber-400 block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z"/></svg>
+                <svg id="theme-moon" class="w-5 h-5 text-slate-700 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+            </button>
+
+            <button class="nav-toggle flex flex-col gap-1 bg-none border-none cursor-pointer md:hidden" id="navToggle">
+                <span class="w-6 h-[3px] bg-white transition-all duration-300"></span>
+                <span class="w-6 h-[3px] bg-white transition-all duration-300"></span>
+                <span class="w-6 h-[3px] bg-white transition-all duration-300"></span>
+            </button>
+        </div>
     </nav>
 
-    <!-- HERO SECTION -->
-    <section id="hero" class="hero-grid h-screen flex flex-col justify-center items-center text-center relative bg-[radial-gradient(circle_at_center,#111122_0%,#050508_100%)] p-5 overflow-hidden pt-20">
+    <!-- HERO SECTION (오피셜 RGB 네온 트랙 배경 반영) -->
+    <section id="hero" class="hero-fifa-neon h-screen flex flex-col justify-center items-center text-center relative p-5 pt-20">
         <div class="hero-content relative z-10 max-w-[800px]">
             <div class="hero-glow-bar w-[100px] h-1 bg-gradient-to-r from-neon-red via-neon-green to-neon-blue mx-auto mb-[30px] rounded-sm shadow-glow-blue"></div>
             <div class="hero-tagline font-montserrat text-xl md:text-2xl font-bold text-neon-blue shadow-glow-blue tracking-[3px] mb-4 uppercase">하나의 지구, 48개의 열정</div>
@@ -97,23 +218,33 @@
     </footer>
 
     <script>
-        // 모바일 네비게이션 토글 스크립트
         const navToggle = document.getElementById('navToggle');
         const navLinks = document.getElementById('navLinks');
         navToggle.addEventListener('click', () => {
-            navLinks.classList.toggle('hidden');
-            navLinks.classList.toggle('flex');
-            navLinks.classList.toggle('flex-col');
-            navLinks.classList.toggle('absolute');
-            navLinks.classList.toggle('top-full');
-            navLinks.classList.toggle('left-0');
-            navLinks.classList.toggle('w-full');
-            navLinks.classList.toggle('bg-card-bg');
-            navLinks.classList.toggle('border-b');
-            navLinks.classList.toggle('border-[#1f1f2e]');
-            navLinks.classList.toggle('p-5');
-            navLinks.classList.toggle('gap-4');
-            navLinks.classList.toggle('text-center');
+            navLinks.classList.toggle('hidden'); navLinks.classList.toggle('flex'); navLinks.classList.toggle('flex-col'); navLinks.classList.toggle('absolute'); navLinks.classList.toggle('top-full'); navLinks.classList.toggle('left-0'); navLinks.classList.toggle('w-full'); navLinks.classList.toggle('bg-card-bg'); navLinks.classList.toggle('border-b'); navLinks.classList.toggle('border-[#1f1f2e]'); navLinks.classList.toggle('p-5'); navLinks.classList.toggle('gap-4'); navLinks.classList.toggle('text-center');
+        });
+
+        const themeToggle = document.getElementById('themeToggle');
+        const htmlTag = document.documentElement;
+        const sunIcon = document.getElementById('theme-sun');
+        const moonIcon = document.getElementById('theme-moon');
+
+        if (htmlTag.classList.contains('light-mode')) {
+            sunIcon.classList.replace('block', 'hidden');
+            moonIcon.classList.replace('hidden', 'block');
+        }
+
+        themeToggle.addEventListener('click', () => {
+            htmlTag.classList.toggle('light-mode');
+            if (htmlTag.classList.contains('light-mode')) {
+                sunIcon.classList.replace('block', 'hidden');
+                moonIcon.classList.replace('hidden', 'block');
+                localStorage.setItem('site-theme', 'light');
+            } else {
+                moonIcon.classList.replace('block', 'hidden');
+                sunIcon.classList.replace('hidden', 'block');
+                localStorage.setItem('site-theme', 'dark');
+            }
         });
     </script>
 </body>

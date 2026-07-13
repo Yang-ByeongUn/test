@@ -18,21 +18,93 @@
             }
         }
     </script>
+    <style>
+        /* 라이트 모드 오버라이드 스타일 */
+        html.light-mode {
+            background-color: #f8f9fa !important;
+            color: #1a1a26 !important;
+        }
+        html.light-mode body {
+            background-color: #f8f9fa !important;
+            color: #1a1a26 !important;
+        }
+        
+        /* 라이트 모드 시 헤더: 검정 배경 / 글자 및 토글 아이콘: 흰색 변환 */
+        html.light-mode .navbar {
+            background-color: #0d0d14 !important;
+            border-bottom-color: #1f1f2e !important;
+        }
+        html.light-mode .navbar a, 
+        html.light-mode .navbar .nav-links a {
+            color: #ffffff !important;
+        }
+        html.light-mode .navbar .nav-links a:hover {
+            color: #00e5ff !important;
+        }
+        html.light-mode #themeToggle {
+            border-color: #4a5568 !important;
+        }
+        html.light-mode #themeToggle:hover {
+            border-color: #00e5ff !important;
+        }
+        html.light-mode #theme-moon {
+            color: #ffffff !important;
+        }
+        html.light-mode .nav-toggle span {
+            background-color: #ffffff !important;
+        }
+
+        /* 모든 카드 컴포넌트에 은은한 파스텔 레드 배경 반영 */
+        html.light-mode .bg-inner-card-bg {
+            background-color: #ffe4e6 !important; /* 파스텔 레드 */
+            border-color: #fecdd3 !important;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+        html.light-mode h2, html.light-mode h4 {
+            color: #0f172a !important;
+        }
+        html.light-mode .text-text-gray, 
+        html.light-mode p {
+            color: #1e293b !important;
+        }
+        html.light-mode .border-t {
+            border-top-color: #fecdd3 !important;
+        }
+    </style>
+    <!-- 테마 선행 로드 스크립트 (깜빡임 방지) -->
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('site-theme');
+            if (savedTheme === 'light') {
+                document.documentElement.classList.add('light-mode');
+            }
+        })();
+    </script>
 </head>
 <body class="bg-bg-color text-white font-roboto overflow-x-hidden leading-relaxed pt-[100px]">
 
     <nav class="navbar fixed top-0 left-0 w-full bg-card-bg/85 backdrop-blur-md border-b border-[#1f1f2e] z-[2000] flex justify-between items-center px-[30px] py-4">
-        <a href="index.html" class="font-montserrat text-2xl font-black tracking-wider text-white">WE ARE 26</a>
-        <button class="nav-toggle flex flex-col gap-1 bg-none border-none cursor-pointer md:hidden" id="navToggle">
-            <span class="w-6 h-[3px] bg-white"></span><span class="w-6 h-[3px] bg-white"></span><span class="w-6 h-[3px] bg-white"></span>
-        </button>
-        <ul class="nav-links hidden md:flex gap-6 list-none" id="navLinks">
-            <li><a href="index.html" class="font-montserrat text-[0.95rem] font-bold uppercase py-1 text-text-gray hover:text-neon-blue">Home</a></li>
-            <li><a href="info.html" class="font-montserrat text-[0.95rem] font-bold uppercase py-1 text-text-gray hover:text-neon-blue">기본 정보</a></li>
-            <li><a href="rules.html" class="font-montserrat text-[0.95rem] font-bold uppercase py-1 text-text-gray hover:text-neon-blue">신설 규정</a></li>
-            <li><a href="history.html" class="font-montserrat text-[0.95rem] font-bold uppercase py-1 text-neon-red">월드컵 서사</a></li>
-            <li><a href="live.html" class="font-montserrat text-[0.95rem] font-bold uppercase py-1 text-text-gray hover:text-neon-blue">경기 현황</a></li>
-        </ul>
+        <a href="guide.html" class="font-montserrat text-2xl font-black tracking-wider text-white">WE ARE 26</a>
+        
+        <div class="flex items-center gap-4">
+            <ul class="nav-links hidden md:flex gap-6 list-none" id="navLinks">
+                <li><a href="guide.html" class="font-montserrat text-[0.95rem] font-bold uppercase py-1 text-text-gray hover:text-neon-blue">Home</a></li>
+                <li><a href="info.html" class="font-montserrat text-[0.95rem] font-bold uppercase py-1 text-text-gray hover:text-neon-blue">기본 정보</a></li>
+                <li><a href="rules.html" class="font-montserrat text-[0.95rem] font-bold uppercase py-1 text-text-gray hover:text-neon-blue">신설 규정</a></li>
+                <li><a href="history.html" class="font-montserrat text-[0.95rem] font-bold uppercase py-1 text-neon-red">월드컵 서사</a></li>
+                <li><a href="live.html" class="font-montserrat text-[0.95rem] font-bold uppercase py-1 text-text-gray hover:text-neon-blue">경기 현황</a></li>
+            </ul>
+
+            <!-- 테마 전환 토글 버튼 -->
+            <button id="themeToggle" class="p-2 rounded-full border border-gray-700 hover:border-neon-blue transition-colors focus:outline-none">
+                <svg id="theme-sun" class="w-5 h-5 text-amber-400 block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z"/></svg>
+                <svg id="theme-moon" class="w-5 h-5 text-slate-700 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+            </button>
+
+            <button class="nav-toggle flex flex-col gap-1 bg-none border-none cursor-pointer md:hidden" id="navToggle">
+                <span class="w-6 h-[3px] bg-white"></span><span class="w-6 h-[3px] bg-white"></span><span class="w-6 h-[3px] bg-white"></span>
+            </button>
+        </div>
     </nav>
 
     <section class="px-5 py-20 max-w-[1200px] mx-auto">
@@ -64,6 +136,29 @@
         const navLinks = document.getElementById('navLinks');
         navToggle.addEventListener('click', () => {
             navLinks.classList.toggle('hidden'); navLinks.classList.toggle('flex'); navLinks.classList.toggle('flex-col'); navLinks.classList.toggle('absolute'); navLinks.classList.toggle('top-full'); navLinks.classList.toggle('left-0'); navLinks.classList.toggle('w-full'); navLinks.classList.toggle('bg-card-bg'); navLinks.classList.toggle('border-b'); navLinks.classList.toggle('border-[#1f1f2e]'); navLinks.classList.toggle('p-5'); navLinks.classList.toggle('gap-4'); navLinks.classList.toggle('text-center');
+        });
+
+        const themeToggle = document.getElementById('themeToggle');
+        const htmlTag = document.documentElement;
+        const sunIcon = document.getElementById('theme-sun');
+        const moonIcon = document.getElementById('theme-moon');
+
+        if (htmlTag.classList.contains('light-mode')) {
+            sunIcon.classList.replace('block', 'hidden');
+            moonIcon.classList.replace('hidden', 'block');
+        }
+
+        themeToggle.addEventListener('click', () => {
+            htmlTag.classList.toggle('light-mode');
+            if (htmlTag.classList.contains('light-mode')) {
+                sunIcon.classList.replace('block', 'hidden');
+                moonIcon.classList.replace('hidden', 'block');
+                localStorage.setItem('site-theme', 'light');
+            } else {
+                moonIcon.classList.replace('block', 'hidden');
+                sunIcon.classList.replace('hidden', 'block');
+                localStorage.setItem('site-theme', 'dark');
+            }
         });
     </script>
 </body>
