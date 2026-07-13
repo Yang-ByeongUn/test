@@ -334,7 +334,7 @@
             rankingModal.classList.replace('hidden', 'flex');
             leaderboardBody.innerHTML = `<tr><td colspan="3" class="p-8 text-text-gray animate-pulse">데이터를 수신 중입니다...</td></tr>`;
 
-            fetch('/.netlify/functions/get-scores')
+            fetch('/.netlify/functions/get-scores.mts')
                 .then(res => res.json())
                 .then(rawData => {
                     // Netlify Database 응답 구조 예외 처리 (배열 포맷 추출)
